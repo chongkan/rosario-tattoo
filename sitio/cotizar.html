@@ -105,7 +105,15 @@
   .medida .num{font-family:var(--gotica);font-size:60px;line-height:1}
   .medida .cat{color:var(--gris)}
   input[type=range]{width:100%;accent-color:var(--violeta);margin:10px 0}
-  .regla{position:relative;margin-top:8px;background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;
+  .tam-vistas{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}
+  .tam-vistas>div{min-width:0}
+  @media (max-width:620px){.tam-vistas{grid-template-columns:1fr}.mini{width:100%;max-width:220px;justify-self:center}}
+  .mini{margin:0;background:var(--violeta-suave);border:1.5px solid var(--violeta);border-radius:6px;padding:10px 10px 8px}
+  svg.mini-cuerpo{width:100%;pointer-events:none}
+  .mini-cuerpo .mini-diseno{fill:rgba(150,51,55,.28);stroke:var(--rojo);stroke-width:1.6;stroke-dasharray:4 3}
+  .mini figcaption{font-size:13px;line-height:1.35;text-align:center;margin-top:6px}
+  .mini figcaption b{display:block;font-size:15px}
+  .regla{position:relative;margin-top:0;background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;
     overflow:auto;max-height:340px;padding:16px}
   .regla .lienzo{position:relative}
   .regla .diseno{border:2px dashed var(--violeta);background:repeating-linear-gradient(45deg,transparent 0 6px,var(--violeta-suave) 6px 8px)}
@@ -247,8 +255,16 @@
     <p class="ayuda">Mida el lado más largo del diseño.</p>
     <div class="medida"><span class="num" id="cmNum">8 cm</span><span class="cat" id="cmCat"></span></div>
     <input type="range" id="cm" min="2" max="40" step="1" value="8" aria-label="Tamaño en centímetros">
-    <div class="regla"><div class="lienzo" id="lienzo"><div class="diseno" id="diseno"></div><div class="tarjeta">Tarjeta bancaria</div></div></div>
-    <p class="nota">El área rayada es el diseño junto a una tarjeta bancaria. En pantalla la medida es aproximada.</p>
+    <div class="tam-vistas">
+      <figure class="mini">
+        <svg class="cuerpo mini-cuerpo" viewBox="0 0 200 400" id="miniCuerpo" aria-hidden="true"></svg>
+        <figcaption id="miniTxt"></figcaption>
+      </figure>
+      <div>
+        <div class="regla"><div class="lienzo" id="lienzo"><div class="diseno" id="diseno"></div><div class="tarjeta">Tarjeta bancaria</div></div></div>
+        <p class="nota">En la figura, el diseño sobre la zona que eligió. En el recuadro rayado, a tamaño real junto a una tarjeta bancaria. En pantalla las medidas son aproximadas.</p>
+      </div>
+    </div>
     <label class="campo">Véalo sobre su piel (opcional)</label>
     <label class="subir">+ Foto de la zona<input type="file" id="piel" accept="image/*"></label>
     <p class="nota" id="pielNota"></p>
@@ -604,6 +620,41 @@ function dibujarRefs() {
   });
 }
 
+/* ---------- figura chica del paso de tamaño ---------- */
+// La figura mide unos 380 de alto para una persona de ~170 cm: 1 cm ≈ 2,25 unidades.
+const UNIDADES_POR_CM = 2.25;
+function dibujarMini() {
+  const svg = $('miniCuerpo'); if (!svg) return;
+  svg.innerHTML = '';
+  const enVista = v => FIGURAS[v].some(f => f[0] === S.zona);
+  const vista = !S.zona || enVista(S.vista) ? S.vista : (S.vista === 'frente' ? 'espalda' : 'frente');
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('filter', 'url(#calco)'); svg.appendChild(g);
+  const cab = document.createElementNS(NS, 'circle');
+  Object.entries({ cx: 100, cy: 32, r: 22, class: 'trazo' }).forEach(([k, v]) => cab.setAttribute(k, v));
+  g.appendChild(cab);
+  let centro = null, lado = 0;
+  for (const [zona, forma, a, b, c, d] of FIGURAS[vista]) {
+    const el = document.createElementNS(NS, forma);
+    const attrs = forma === 'rect' ? { x: a, y: b, width: c, height: d, rx: Math.min(c, d) / 3 } : { cx: a, cy: b, rx: c, ry: d };
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    el.setAttribute('class', zona === S.zona ? 'z sel' : 'trazo');
+    g.appendChild(el);
+    if (zona === S.zona && !centro) {
+      centro = forma === 'rect' ? [a + c / 2, b + d / 2] : [a, b];
+      lado = forma === 'rect' ? Math.max(c, d) : 2 * Math.max(c, d);
+    }
+  }
+  const txt = $('miniTxt');
+  if (!centro) { txt.textContent = 'Elija la zona en el paso 3 para verlo aquí.'; return; }
+  const t = S.cm * UNIDADES_POR_CM;
+  const r = document.createElementNS(NS, 'rect');
+  Object.entries({ x: centro[0] - t / 2, y: centro[1] - t / 2, width: t, height: t, rx: Math.min(6, t / 4), class: 'mini-diseno' })
+    .forEach(([k, v]) => r.setAttribute(k, v));
+  svg.appendChild(r);
+  txt.innerHTML = `<b>${ZONAS[S.zona]} · ${S.cm} cm</b>` + (vista !== S.vista ? `Vista ${vista === 'frente' ? 'de frente' : 'de espalda'}. ` : '')
+    + (t > lado * 1.05 ? 'Es más grande que la zona: pasaría a las zonas de al lado.' : '');
+}
+
 /* ---------- vista sobre la piel ---------- */
 let pos = { x: 0, y: 0 }, hayPiel = false;
 $('piel').onchange = e => {
@@ -746,6 +797,7 @@ function pintar() {
   if (typeof pintarConsulta === 'function') pintarConsulta();
   const q = cotizar();
   $('cmNum').textContent = `${S.cm} cm`;
+  dibujarMini();
   $('cmCat').textContent = q.nombre;
   $('diseno').style.width = $('diseno').style.height = S.cm + 'cm';
   $('lienzo').style.minWidth = $('lienzo').style.minHeight = `max(${S.cm}cm, 8.56cm)`;
