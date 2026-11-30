@@ -1,0 +1,81 @@
+<!-- titulo: Tienda · Art Tattoo Rosario -->
+<!-- descripcion: Camisetas, gorras, stickers y láminas con los diseños de Rosario. Pedidos por WhatsApp y pago por SINPE Móvil. -->
+<!-- menu: Tienda -->
+<style>
+  .productos{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .producto{background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+  .producto .foto-pendiente{aspect-ratio:1;border:0;border-radius:0}
+  .producto .cuerpo{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .producto h3{font-size:26px;margin:0}
+  .producto p{margin:0;color:var(--gris);font-size:15px}
+  .producto .precio{font-weight:700;color:var(--tinta)}
+  .producto label{font-size:14px;font-weight:700}
+  .producto select,.producto input{width:100%;padding:9px 10px;border:1.5px solid var(--linea);border-radius:4px;background:#fff;font:inherit}
+  .producto .fila{display:grid;grid-template-columns:1fr 90px;gap:8px}
+  .producto .btn{margin-top:auto;text-align:center}
+</style>
+<div class="envoltura">
+  <div class="cabeza">
+    <h1>Tienda</h1>
+    <p class="entrada">Ropa y objetos con los diseños de Rosario. Elija, toque «Pedir por WhatsApp» y le confirmamos disponibilidad, total y envío.</p>
+    <p class="nota"><span class="pendiente">Pendiente: precios, tallas y colores disponibles, y si el envío es por Correos de Costa Rica o se retira en Guácimo.</span></p>
+  </div>
+  <!-- Para agregar un producto, copie un bloque .producto y cambie data-nombre, la foto (media/tienda/archivo.webp) y las opciones. -->
+  <div class="productos">
+    <article class="producto" data-nombre="Camiseta">
+      <div class="foto-pendiente">Foto de la camiseta</div>
+      <div class="cuerpo">
+        <h3>Camiseta</h3><p>Con un diseño de Rosario, estampado al frente.</p>
+        <p class="precio"><span class="pendiente">Precio</span></p>
+        <div class="fila"><div><label>Talla<select data-op="Talla"><option>S</option><option>M</option><option>L</option><option>XL</option></select></label></div>
+        <div><label>Cantidad<input type="number" min="1" value="1" data-op="Cantidad"></label></div></div>
+        <label>Diseño<select data-op="Diseño"><option>Hibisco</option><option>Golondrina</option><option>Logo</option></select></label>
+        <a class="btn pri" href="#" data-pedir>Pedir por WhatsApp</a>
+      </div>
+    </article>
+    <article class="producto" data-nombre="Gorra">
+      <div class="foto-pendiente">Foto de la gorra</div>
+      <div class="cuerpo">
+        <h3>Gorra</h3><p>Bordada con el logo.</p>
+        <p class="precio"><span class="pendiente">Precio</span></p>
+        <div class="fila"><div><label>Color<select data-op="Color"><option>Negra</option><option>Verde</option><option>Crema</option></select></label></div>
+        <div><label>Cantidad<input type="number" min="1" value="1" data-op="Cantidad"></label></div></div>
+        <a class="btn pri" href="#" data-pedir>Pedir por WhatsApp</a>
+      </div>
+    </article>
+    <article class="producto" data-nombre="Paquete de stickers">
+      <div class="foto-pendiente">Foto de los stickers</div>
+      <div class="cuerpo">
+        <h3>Stickers</h3><p>Paquete con varios diseños, para el celular, la compu o la botella.</p>
+        <p class="precio"><span class="pendiente">Precio</span></p>
+        <label>Cantidad<input type="number" min="1" value="1" data-op="Cantidad"></label>
+        <a class="btn pri" href="#" data-pedir>Pedir por WhatsApp</a>
+      </div>
+    </article>
+    <article class="producto" data-nombre="Lámina impresa">
+      <div class="foto-pendiente">Foto de la lámina</div>
+      <div class="cuerpo">
+        <h3>Lámina</h3><p>Un diseño original impreso, listo para enmarcar.</p>
+        <p class="precio"><span class="pendiente">Precio</span></p>
+        <div class="fila"><div><label>Tamaño<select data-op="Tamaño"><option>Carta</option><option>Tabloide</option></select></label></div>
+        <div><label>Cantidad<input type="number" min="1" value="1" data-op="Cantidad"></label></div></div>
+        <a class="btn pri" href="#" data-pedir>Pedir por WhatsApp</a>
+      </div>
+    </article>
+  </div>
+  <section class="bloque prosa">
+    <h2>¿Quiere un diseño suyo en una camiseta?</h2>
+    <p>Rosario también hace diseños a pedido para grupos, negocios o eventos. Escríbale por WhatsApp con la idea y la cantidad.</p>
+  </section>
+</div>
+<script>
+  const WA = '50671719759';
+  document.querySelectorAll('.producto').forEach(p => {
+    p.querySelector('[data-pedir]').addEventListener('click', e => {
+      e.preventDefault();
+      const ops = [...p.querySelectorAll('[data-op]')].map(el => `${el.dataset.op}: ${el.value}`);
+      const txt = `PEDIDO TIENDA\nProducto: ${p.dataset.nombre}\n${ops.join('\n')}\n\n¿Está disponible? ¿Cuánto sería con el envío?`;
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+    });
+  });
+</script>

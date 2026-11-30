@@ -1,0 +1,724 @@
+<!-- titulo: Cotice su tatuaje · rosario.tattoo -->
+<!-- descripcion: Precio aproximado de su tatuaje en dos minutos, gratis. Si quiere, reserve una videollamada con Rosario para afinar el diseño. -->
+<!-- menu: Cotizar -->
+<style>
+  body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.55 var(--texto)}
+  :focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
+  button,input,select,textarea{font:inherit;color:inherit}
+
+
+  .cot-main{max-width:1120px;margin:0 auto;padding:8px 20px 40px}
+  footer{padding-bottom:110px}
+  .layout{display:block}
+  aside.lateral{display:none}
+  @media (min-width:960px){
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:start}
+    aside.lateral{display:block;position:sticky;top:24px;margin-top:18px}
+    aside.lateral .precio{font-size:56px}
+    .barra .est{visibility:hidden}
+    .layout .figura{grid-template-columns:280px 1fr;gap:32px}
+    .layout svg.cuerpo{width:280px}
+    .layout .zona-txt{margin-top:64px}
+    .refs{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+    .ref img{height:150px}
+  }
+  .progreso{display:flex;gap:4px;margin:18px 0 6px}
+  .progreso i{flex:1;height:0;border-top:2px dashed var(--linea)}
+  .progreso i.on{border-top-style:solid;border-color:var(--violeta)}
+  .paso-n{font-size:14px;color:var(--gris);margin:0 0 4px}
+
+  section.paso{display:none}
+  section.paso.activo{display:block}
+  h2{font-family:var(--gotica);font-weight:500;font-size:38px;line-height:1.05;margin:0 0 6px}
+  .ayuda{color:var(--gris);margin:0 0 18px;max-width:52ch}
+  label.campo{display:block;font-weight:700;margin:22px 0 8px}
+  textarea,input[type=text]{width:100%;padding:12px 14px;border:1.5px solid var(--linea);border-radius:4px;background:var(--hoja)}
+  textarea:focus,input[type=text]:focus{border-color:var(--violeta);outline:none}
+  textarea{min-height:110px;resize:vertical}
+
+  .opciones{display:flex;flex-wrap:wrap;gap:8px}
+  .op{border:1.5px solid var(--linea);background:var(--hoja);border-radius:4px;padding:9px 14px;cursor:pointer;text-align:left;line-height:1.25}
+  .op small{display:block;font-size:13px;color:var(--gris)}
+  .op[aria-pressed=true]{border-color:var(--violeta);background:var(--violeta);color:#fff}
+  .op[aria-pressed=true] small{color:#dfe6cf}
+
+  .subir{position:relative;display:inline-flex;align-items:center;gap:8px;border:1.5px dashed var(--violeta);color:var(--violeta);
+    background:transparent;border-radius:4px;padding:11px 16px;cursor:pointer;font-weight:700}
+  .subir input{position:absolute;width:1px;height:1px;opacity:0}
+  .subir:focus-within{outline:3px solid var(--violeta);outline-offset:2px}
+  .refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:14px}
+  .ref{position:relative;background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;overflow:hidden}
+  .ref img{width:100%;height:120px;object-fit:cover;display:block}
+  .ref select{width:100%;border:0;border-top:1.5px solid var(--linea);padding:8px;font-size:14px;background:var(--hoja)}
+  .ref .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;
+    background:rgba(29,27,36,.8);color:#fff;cursor:pointer;font-size:18px;line-height:30px;padding:0}
+
+  /* figura de esténcil */
+  .figura{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
+  @media (max-width:520px){.figura{grid-template-columns:1fr}.figura svg{margin:0 auto}}
+  svg.cuerpo{width:200px;display:block}
+  svg.cuerpo .trazo{fill:none;stroke:var(--violeta);stroke-width:1.6}
+  svg.cuerpo .z{fill:transparent;stroke:var(--violeta);stroke-width:1.6;cursor:pointer}
+  svg.cuerpo .z:hover{fill:var(--violeta-suave)}
+  svg.cuerpo .z.sel{fill:url(#rayado)}
+  svg.cuerpo .z:focus-visible{outline:none;stroke-width:3.5}
+  .vista{display:flex;gap:6px;margin-bottom:14px}
+  .vista .op{white-space:nowrap}
+  .zona-txt{margin-top:4px}
+  .zona-txt b{font-size:20px}
+  .recargo{display:inline-block;margin-top:6px;font-size:14px;color:var(--violeta);border:1.5px solid var(--violeta);border-radius:4px;padding:1px 8px}
+
+  /* tamaño */
+  .medida{display:flex;align-items:baseline;gap:12px}
+  .medida .num{font-family:var(--gotica);font-size:60px;line-height:1}
+  .medida .cat{color:var(--gris)}
+  input[type=range]{width:100%;accent-color:var(--violeta);margin:10px 0}
+  .regla{position:relative;margin-top:8px;background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;
+    overflow:auto;max-height:340px;padding:16px}
+  .regla .lienzo{position:relative}
+  .regla .diseno{border:2px dashed var(--violeta);background:repeating-linear-gradient(45deg,transparent 0 6px,var(--violeta-suave) 6px 8px)}
+  .regla .tarjeta{position:absolute;left:0;top:0;width:8.56cm;height:5.4cm;border:1.5px solid var(--tinta);border-radius:3mm;
+    font-size:12px;padding:6px 8px;color:var(--tinta);background:rgba(255,255,255,.6)}
+  .nota{font-size:14px;color:var(--gris);margin:8px 0 0}
+  .escenario{position:relative;margin-top:14px;border-radius:4px;overflow:hidden;background:#ddd;display:none;touch-action:none}
+  .escenario img.fondo{width:100%;display:block;user-select:none;-webkit-user-drag:none}
+  .escenario img.sobre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.8;mix-blend-mode:multiply;cursor:grab}
+
+  /* resultado */
+  .precio{font-family:var(--gotica);font-size:clamp(48px,14vw,72px);line-height:1;margin:8px 0 4px}
+  table.desglose{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}
+  table.desglose td{padding:9px 0;border-bottom:1.5px dashed var(--linea)}
+  table.desglose td:last-child{text-align:right;white-space:nowrap}
+  table.desglose tr.total td{border-bottom:0;font-weight:700}
+  .cupon{display:flex;gap:8px}
+  .cupon input{flex:1;text-transform:uppercase}
+  .msg{font-size:15px;margin-top:8px;min-height:1em}
+  .msg.ok{color:var(--verde)} .msg.err{color:var(--alerta)}
+  .aviso{margin-top:22px;padding:14px 16px;border-left:3px solid var(--violeta);background:var(--hoja);font-size:15px}
+  .ficha{margin-top:8px;background:var(--hoja);border:2px dashed var(--violeta);border-radius:4px;padding:16px 18px}
+  .ficha h3{font-family:var(--gotica);font-weight:500;font-size:26px;margin:0 0 8px}
+  .ficha dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
+  .ficha dt{color:var(--gris)} .ficha dd{margin:0}
+
+  /* barra inferior */
+  .barra{position:fixed;left:0;right:0;bottom:0;background:var(--hoja);border-top:1.5px solid var(--linea)}
+  .barra-in{max-width:1120px;margin:0 auto;padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center}
+  .barra .est{flex:1;font-size:13px;color:var(--gris);line-height:1.2}
+  .barra .est b{display:block;font-size:19px;color:var(--tinta)}
+  .btn{border:0;border-radius:4px;padding:13px 20px;font-weight:700;cursor:pointer}
+  .btn.pri{background:var(--violeta);color:#fff}
+  .btn.sec{background:transparent;border:1.5px solid var(--linea)}
+  .btn.ancho{width:100%;margin-top:14px;padding:15px}
+  .ejemplos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+  .ejemplo{border:1.5px solid var(--linea);border-radius:4px;overflow:hidden;background:var(--hoja);display:flex;flex-direction:column}
+  .ejemplo.si{border-color:var(--violeta);box-shadow:0 0 0 2px var(--violeta)}
+  .ejemplo img,.ejemplo .falta{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+  .ejemplo .falta{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:13px;color:var(--violeta);
+    background:repeating-linear-gradient(45deg,transparent 0 8px,var(--violeta-suave) 8px 10px)}
+  .ejemplo .pie{padding:8px;font-size:14px;flex:1}
+  .ejemplo .pie small{display:block;color:var(--gris);font-size:11px;margin-top:2px}
+  .ejemplo button{margin:0 8px 8px;border:1.5px solid var(--linea);background:var(--hoja);border-radius:4px;padding:6px;cursor:pointer;font-weight:700;font-size:14px}
+  .ejemplo.si button{background:var(--violeta);border-color:var(--violeta);color:#fff}
+  .ejemplos-tit{font-weight:700;margin:16px 0 0}
+  .permiso{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-size:15px;cursor:pointer}
+  .permiso input{margin-top:4px;accent-color:var(--violeta);width:18px;height:18px;flex:none}
+  button.enlace{border:0;background:none;padding:0;color:var(--violeta);text-decoration:underline;cursor:pointer;font:inherit}
+  .guia{margin-top:14px;padding:18px;border:2px dashed var(--violeta);border-radius:4px;background:var(--hoja)}
+  .consulta{margin-top:28px;padding:20px;background:var(--hoja);border:2px solid var(--violeta);border-radius:4px}
+  .consulta h3{font-family:var(--gotica);font-weight:500;font-size:30px;margin:0 0 6px}
+  .consulta p{margin:0 0 10px}
+  ol.pasos-consulta{margin:8px 0 0;padding-left:22px}
+  ol.pasos-consulta li{margin-bottom:8px}
+  .pendiente{background:#fff2b8;outline:1px dashed #c9a400;padding:0 4px;border-radius:2px}
+  [hidden]{display:none!important}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="rayado" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#E4E8D8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#4F6040" stroke-width="2.4"/>
+    </pattern>
+    <filter id="calco"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+  </defs>
+</svg>
+
+
+<div class="cot-main"><div class="layout"><div class="pasos">
+  <div class="progreso" id="progreso"></div>
+  <p class="paso-n" id="pasoN"></p>
+
+  <section class="paso" data-paso="1">
+    <h2>Su idea</h2>
+    <p class="ayuda">Descríbala con sus palabras. No tiene que estar definida: para eso está Rosario.</p>
+    <label class="campo" for="idea">¿Qué se quiere tatuar?</label>
+    <textarea id="idea" placeholder="Por ejemplo: una golondrina pequeña con el nombre de mi mamá en letra cursiva"></textarea>
+    <button class="op" id="noSe" type="button" aria-expanded="false" aria-controls="guia" style="margin-top:10px">No sé bien qué quiero tatuarme</button>
+    <div id="guia" class="guia" hidden>
+      <p class="ayuda" style="margin:0 0 4px">Conteste lo que pueda. Con sus respuestas escribimos una primera idea que después puede cambiar.</p>
+      <label class="campo">¿Qué quiere que represente?</label>
+      <div class="opciones" id="gMotivo"></div>
+      <label class="campo">¿Qué temas le llaman la atención? <span class="nota">Puede elegir varios.</span></label>
+      <div class="opciones" id="gTemas"></div>
+      <div id="gEjemplos"></div>
+      <label class="campo" for="gDetalle">¿Algo concreto que quiera incluir?</label>
+      <input type="text" id="gDetalle" placeholder="Un nombre, una fecha, un animal, una flor…">
+      <label class="campo">¿Cómo quiere que se sienta?</label>
+      <div class="opciones" id="gSensa"></div>
+      <label class="campo">¿Quiere que se vea, o que se pueda tapar con la ropa?</label>
+      <div class="opciones" id="gVis"></div>
+      <label class="campo">¿Es su primer tatuaje?</label>
+      <div class="opciones" id="gPrimero"></div>
+      <button class="btn pri ancho" id="armar" type="button">Escribir mi idea</button>
+      <div class="msg" id="armarMsg" aria-live="polite"></div>
+      <p class="nota">¿Quiere ver ejemplos? Lea la <a href="estilos.html">guía de estilos</a>.</p>
+    </div>
+    <label class="campo">Fotos de referencia</label>
+    <label class="subir">+ Agregar fotos<input type="file" id="refs" accept="image/*" multiple></label>
+    <p class="nota">Hasta 5. En cada una indique qué le gusta, para que Rosario sepa si es para copiar o solo para inspirarse.</p>
+    <div class="refs" id="listaRefs"></div>
+  </section>
+
+  <section class="paso" data-paso="2">
+    <h2>Estilo</h2>
+    <p class="ayuda">Si no sabe el nombre, elija el que más se parezca a sus fotos. Puede elegir varios. ¿No sabe cuál? Vea la <a href="estilos.html">guía de estilos</a>.</p>
+    <div class="opciones" id="estilos"></div>
+    <label class="campo">Nivel de detalle</label>
+    <div class="opciones" id="detalle"></div>
+  </section>
+
+  <section class="paso" data-paso="3">
+    <h2>¿Dónde va?</h2>
+    <p class="ayuda">Toque la zona en la figura.</p>
+    <div class="figura">
+      <div>
+        <div class="vista" id="vista"></div>
+        <svg class="cuerpo" viewBox="0 0 200 400" id="cuerpo" role="group" aria-label="Figura del cuerpo"></svg>
+      </div>
+      <div class="zona-txt"><div id="zonaTxt" aria-live="polite"></div><p class="nota" id="zonaSug" hidden></p></div>
+    </div>
+  </section>
+
+  <section class="paso" data-paso="4">
+    <h2>Tamaño</h2>
+    <p class="ayuda">Mida el lado más largo del diseño.</p>
+    <div class="medida"><span class="num" id="cmNum">8 cm</span><span class="cat" id="cmCat"></span></div>
+    <input type="range" id="cm" min="2" max="40" step="1" value="8" aria-label="Tamaño en centímetros">
+    <div class="regla"><div class="lienzo" id="lienzo"><div class="diseno" id="diseno"></div><div class="tarjeta">Tarjeta bancaria</div></div></div>
+    <p class="nota">El área rayada es el diseño junto a una tarjeta bancaria. En pantalla la medida es aproximada.</p>
+    <label class="campo">Véalo sobre su piel (opcional)</label>
+    <label class="subir">+ Foto de la zona<input type="file" id="piel" accept="image/*"></label>
+    <p class="nota" id="pielNota"></p>
+    <div class="escenario" id="escenario"><img class="fondo" id="pielImg" alt="Foto de la zona"><img class="sobre" id="sobreImg" alt="Referencia sobre la piel"></div>
+    <div id="escalaCtl" hidden>
+      <label class="campo" for="escala">Tamaño sobre la foto</label>
+      <input type="range" id="escala" min="10" max="100" value="35">
+    </div>
+  </section>
+
+  <section class="paso" data-paso="5">
+    <h2>Tinta, lugar y fecha</h2>
+    <label class="campo">Tinta</label>
+    <div class="opciones" id="color"></div>
+    <label class="campo">¿Es para tapar un tatuaje viejo?</label>
+    <div class="opciones" id="cover"></div>
+    <label class="campo">¿Dónde se lo quiere hacer?</label>
+    <div class="opciones" id="lugar"></div>
+    <p class="nota" id="lugarNota" hidden>Las visitas a cada pueblo se hacen cuando se completa la meta de citas. Vea las fechas y el cupón de cada pueblo en <a href="gira.html">Gira</a>.</p>
+    <p class="nota" id="coverNota" hidden>Suba una foto del tatuaje viejo en el paso 1. Si es muy oscuro, a veces conviene <a href="remocion.html">aclararlo con láser</a> antes de taparlo.</p>
+    <label class="campo" for="cuando">¿Cuándo le gustaría hacérselo?</label>
+    <input type="text" id="cuando" placeholder="Por ejemplo: en marzo, un sábado">
+    <p class="nota">Los tatuajes simples se apartan con al menos 4 semanas de anticipación. Los grandes, detallados o personalizados toman meses entre diseño y sesiones.</p>
+  </section>
+
+  <section class="paso" data-paso="6">
+    <h2>Su cotización</h2>
+    <div class="precio" id="precio"></div>
+    <div class="ayuda" id="precioSub" style="margin:0"></div>
+    <p class="nota" id="grandeNota" hidden>Es un proyecto de varias sesiones. Vea cómo se planea y se paga en <a href="proyectos-grandes.html">mangas, piernas y tatuajes grandes</a>, y considere reservar la consulta para planearlo con Rosario.</p>
+    <table class="desglose" id="desglose"></table>
+
+    <label class="campo" for="cupon">¿Tiene un cupón?</label>
+    <div class="cupon">
+      <input type="text" id="cupon" placeholder="Código" autocomplete="off">
+      <button class="btn sec" id="aplicar" type="button">Aplicar</button>
+    </div>
+    <div class="msg" id="cuponMsg" aria-live="polite"></div>
+
+    <div class="aviso">Es un precio aproximado, calculado con las tarifas de Rosario. El precio final lo da ella cuando ve su idea y sus fotos.</div>
+    <label class="campo" for="nombre">Su nombre</label>
+    <input type="text" id="nombre" autocomplete="given-name">
+    <label class="permiso"><input type="checkbox" id="permiso"> Acepto que Rosario publique fotos de mi tatuaje terminado en sus redes, sin mostrar mi cara.</label>
+    <button class="btn sec ancho" id="recibir" type="button">Recibir mi cotización por WhatsApp</button>
+    <p class="nota">Al enviar, usted acepta los <a href="terminos.html">términos</a> y la <a href="privacidad.html">política de privacidad</a>.</p>
+    <p class="nota">Gratis. Le queda guardada en el chat con Rosario, para cuando se decida. <button class="enlace" id="guardar" type="button">O copiarla</button></p>
+    <div class="msg" id="guardarMsg" aria-live="polite"></div>
+
+    <div class="consulta">
+      <h3>Consulta con Rosario</h3>
+      <p id="consultaTxt"></p>
+      <ol class="pasos-consulta">
+        <li><b>Elija una hora.</b> <span id="agendaPaso"></span></li>
+        <li><b>Pague <span class="cPrecio"></span> por SINPE Móvil</b> <span id="sinpePaso"></span></li>
+        <li><b>Mándele su ficha y el comprobante</b> por WhatsApp, con sus fotos de referencia.</li>
+      </ol>
+      <label class="campo">La ficha que va a revisar Rosario</label>
+      <div class="ficha" id="ficha"></div>
+      <button class="btn pri ancho" id="enviar" type="button">Enviar ficha y comprobante por WhatsApp</button>
+      <p class="nota">Rosario confirma su hora cuando recibe el comprobante. Si el pago no llega en 24 horas, la hora se libera.</p>
+    </div>
+  </section>
+</div>
+<aside class="lateral" id="lateral" aria-label="Su cotización hasta ahora">
+  <p class="paso-n">Su cotización hasta ahora</p>
+  <div class="precio" id="precioLat"></div>
+  <div class="ficha" id="fichaLat"></div>
+</aside>
+</div></div>
+
+<div class="barra"><div class="barra-in">
+  <button class="btn sec" id="atras" type="button">Atrás</button>
+  <div class="est" id="est"></div>
+  <button class="btn pri" id="sig" type="button">Siguiente</button>
+</div></div>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN DEL ESTUDIO — lo único que Rosario necesita editar
+   ===================================================================== */
+const CONFIG = {
+  moneda: '₡',                 // colones
+  redondeo: 1000,              // los precios se redondean a los ₡1.000
+  whatsapp: '50671719759',     // WhatsApp de Rosario, con código de país 506
+  minimo: 30000,
+  sesion: { horas: 2, precio: 100000 },
+  consulta: {
+    precio: 30000,
+    minutos: 30,
+    seRebaja: true,            // true = los ₡30.000 se rebajan del tatuaje si se lo hace con Rosario
+    agenda: '',                // link a la agenda de citas (Google Calendar). Vacío = aún no configurada
+    sinpe: '',                 // número de SINPE Móvil
+  },
+  tamanos: [                   // lado más largo en cm · negro · detalle simple
+    { hasta: 5,  nombre: 'Pequeño',      precio: [30000, 30000] },
+    { hasta: 8,  nombre: 'Pequeño',      precio: [40000, 40000] },
+    { hasta: 12, nombre: 'Mediano',      precio: [50000, 65000] },
+    { hasta: 15, nombre: 'Mediano',      precio: [65000, 80000] },
+    { hasta: 20, nombre: 'Grande',       sesiones: 1 },
+    { hasta: 30, nombre: 'Grande',       sesiones: 2 },
+    { hasta: 99, nombre: 'Pieza grande', sesiones: 3, consultar: true },
+  ],
+  detalle: { simple: 1, medio: 1.15, alto: 1.35 },
+  color:   { negro: 1, color: 1.2 },
+  coverUp: 1.3,
+  zonasDificiles: { costillas: 1.2, mano: 1.2, cuello: 1.2, pie: 1.2, nuca: 1.1 },
+  cupones: {                   // 'pct' = porcentaje · 'monto' = fijo · nunca bajan del mínimo
+    PUEBLO30:  { tipo: 'pct',   valor: 30, vence: '2026-12-31', nota: 'descuento de pueblo' },
+    GUACIMO10: { tipo: 'monto', valor: 10000, vence: '2026-12-31', nota: 'promo Guácimo' },
+    AMIGA15:   { tipo: 'pct',   valor: 15, vence: '2027-01-31', nota: 'referido' },
+    SEMILLA10: { tipo: 'pct',   valor: 10, vence: '2027-01-15', nota: 'cupón del evento' },   // vence ~30 días después del evento: ajustar
+  },
+};
+/* ===================================================================== */
+
+const ESTILOS = [
+  ['fine line','Fine line','líneas finas'],['tradicional','Tradicional','old school'],
+  ['realismo','Realismo','tipo foto'],['blackwork','Blackwork','negro sólido'],
+  ['lettering','Letras','nombres, frases'],['minimalista','Minimalista','muy simple'],
+  ['acuarela','Acuarela','manchas de color'],['geometrico','Geométrico','figuras y patrones'],
+  ['no se','No sé','que Rosario sugiera'],
+];
+const ZONAS = { cuello:'Cuello', pecho:'Pecho', costillas:'Costillas', abdomen:'Abdomen', brazo:'Brazo',
+  antebrazo:'Antebrazo', mano:'Mano', muslo:'Muslo', pantorrilla:'Pantorrilla', pie:'Pie',
+  nuca:'Nuca', omoplato:'Omóplato', espalda:'Espalda alta', espaldabaja:'Espalda baja' };
+
+// Figura: [zona, forma, a, b, c, d]. La cabeza es solo trazo, no se puede elegir.
+const BRAZOS = [['brazo','rect',36,76,22,62],['brazo','rect',142,76,22,62],
+  ['antebrazo','rect',30,142,20,62],['antebrazo','rect',150,142,20,62],
+  ['mano','ellipse',40,220,12,14],['mano','ellipse',160,220,12,14]];
+const PIERNAS = [['muslo','rect',66,198,32,82],['muslo','rect',102,198,32,82],
+  ['pantorrilla','rect',68,284,28,82],['pantorrilla','rect',104,284,28,82],
+  ['pie','ellipse',82,378,16,10],['pie','ellipse',118,378,16,10]];
+const FIGURAS = {
+  frente: [['cuello','rect',90,56,20,14],['pecho','rect',62,72,76,46],['costillas','rect',62,120,76,30],
+           ['abdomen','rect',66,152,68,42], ...BRAZOS, ...PIERNAS],
+  espalda:[['nuca','rect',90,56,20,14],['omoplato','rect',62,72,37,40],['omoplato','rect',101,72,37,40],
+           ['espalda','rect',62,114,76,36],['espaldabaja','rect',66,152,68,42], ...BRAZOS, ...PIERNAS],
+};
+
+const S = { paso:1, idea:'', refs:[], estilos:new Set(), detalle:'simple', vista:'frente', zona:null,
+            cm:8, tocoTamano:false, color:'negro', cover:false, cuando:'', cupon:null, nombre:'',
+            g:{ motivo:null, temas:new Set(), detalle:'', sensa:null, vis:null, primero:null, usada:false }, ejemplos:new Set(), lugar:'estudio', permiso:false, origen:'' };
+const TOTAL = 6;
+const NOMBRES_PASO = ['Idea','Estilo','Zona','Tamaño','Tinta','Cotización'];
+const $ = id => document.getElementById(id);
+const r5 = n => Math.round(n / CONFIG.redondeo) * CONFIG.redondeo;   // redondeo configurable
+const dinero = n => CONFIG.moneda + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');   // ₡30.000
+const rango = (a, b) => a === b ? dinero(a) : `${dinero(a)} – ${dinero(b)}`;
+const pct = m => `+${Math.round((m - 1) * 100)}%`;
+{ const o = (new URLSearchParams(location.search).get('origen') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 30);
+  try { if (o) localStorage.setItem('origen', o); S.origen = o || localStorage.getItem('origen') || ''; } catch (e) { S.origen = o; } }
+{ const l = new URLSearchParams(location.search).get('lugar'); if (['estudio','limon','guanacaste'].includes(l)) S.lugar = l; }
+{ const e = new URLSearchParams(location.search).get('estilo'); if (ESTILOS.some(x => x[0] === e)) S.estilos.add(e); }
+
+/* ---------- cálculo ---------- */
+function cotizar() {
+  const t = CONFIG.tamanos.find(x => S.cm <= x.hasta);
+  const mDet = CONFIG.detalle[S.detalle], mCol = CONFIG.color[S.color];
+  const mZon = CONFIG.zonasDificiles[S.zona] || 1, mCov = S.cover ? CONFIG.coverUp : 1;
+  const m = mDet * mCol * mZon * mCov;
+  let lo, hi, sesiones = null;
+  if (t.sesiones) { sesiones = Math.ceil(t.sesiones * m); lo = hi = sesiones * CONFIG.sesion.precio; }
+  else { lo = Math.max(CONFIG.minimo, r5(t.precio[0] * m)); hi = Math.max(lo, r5(t.precio[1] * m)); }
+
+  const lineas = [[`${t.nombre}, ${S.cm} cm`, t.sesiones ? `${t.sesiones} sesión${t.sesiones > 1 ? 'es' : ''}` : rango(...t.precio)]];
+  if (mDet !== 1) lineas.push([`Detalle ${S.detalle}`, pct(mDet)]);
+  if (mCol !== 1) lineas.push(['A color', pct(mCol)]);
+  if (mZon !== 1) lineas.push([`Zona: ${ZONAS[S.zona].toLowerCase()}`, pct(mZon)]);
+  if (mCov !== 1) lineas.push(['Tapar tatuaje viejo', pct(mCov)]);
+  if (sesiones) lineas.push([`${sesiones} × sesión de ${CONFIG.sesion.horas} h`, `${dinero(CONFIG.sesion.precio)} c/u`]);
+
+  let dLo = 0, dHi = 0;
+  if (S.cupon) {
+    const c = CONFIG.cupones[S.cupon];
+    const menos = v => c.tipo === 'pct' ? v * c.valor / 100 : c.valor;
+    dLo = lo - Math.max(CONFIG.minimo, Math.min(lo, r5(lo - menos(lo))));
+    dHi = hi - Math.max(CONFIG.minimo, Math.min(hi, r5(hi - menos(hi))));
+  }
+  return { lo, hi, dLo, dHi, fLo: lo - dLo, fHi: hi - dHi, sesiones, consultar: !!t.consultar, lineas, nombre: t.nombre };
+}
+
+/* ---------- opciones ---------- */
+function opciones(el, items, elegido, elegir) {
+  el.innerHTML = '';
+  for (const [val, txt, sub] of items) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'op';
+    b.textContent = txt;
+    if (sub) { const s = document.createElement('small'); s.textContent = sub; b.appendChild(s); }
+    b.setAttribute('aria-pressed', elegido(val));
+    b.onclick = () => { elegir(val); opciones(el, items, elegido, elegir); pintar(); };
+    el.appendChild(b);
+  }
+}
+opciones($('estilos'), ESTILOS, v => S.estilos.has(v), v => S.estilos.has(v) ? S.estilos.delete(v) : S.estilos.add(v));
+opciones($('detalle'), [['simple','Simple','pocas líneas'],['medio','Medio','con sombras'],['alto','Alto','mucho detalle']],
+  v => S.detalle === v, v => S.detalle = v);
+opciones($('color'), [['negro','Negro y gris'],['color','A color']], v => S.color === v, v => { S.color = v; S.colorElegido = true; });
+opciones($('cover'), [[false,'No'],[true,'Sí, es para tapar uno']], v => S.cover === v, v => S.cover = v);
+const LUGARES = [['estudio','Estudio en Guácimo'],['limon','Gira por Limón'],['guanacaste','Gira por Guanacaste']];
+opciones($('lugar'), LUGARES, v => S.lugar === v, v => S.lugar = v);
+opciones($('vista'), [['frente','De frente'],['espalda','De espalda']], v => S.vista === v, v => { S.vista = v; dibujarCuerpo(); });
+
+/* ---------- camino guiado: «no sé qué quiero» ---------- */
+// Imágenes en media/temas/<id>.webp — ejemplos, NO trabajos de Rosario. Lista en media/temas/LEEME.md
+const DEMOS = [{"id": "flores-1", "tema": "flores", "txt": "Rosa de línea fina", "estilo": "fine line"}, {"id": "flores-2", "tema": "flores", "txt": "Ramo de flores silvestres", "estilo": "fine line"}, {"id": "flores-3", "tema": "flores", "txt": "Flor tradicional a color", "estilo": "tradicional"}, {"id": "animales-1", "tema": "animales", "txt": "Golondrina tradicional", "estilo": "tradicional"}, {"id": "animales-2", "tema": "animales", "txt": "Mariposa delicada", "estilo": "fine line"}, {"id": "animales-3", "tema": "animales", "txt": "Animal en sombras realistas", "estilo": "realismo"}, {"id": "mar-1", "tema": "el mar", "txt": "Ola en línea fina", "estilo": "fine line"}, {"id": "mar-2", "tema": "el mar", "txt": "Tortuga marina", "estilo": "tradicional"}, {"id": "mar-3", "tema": "el mar", "txt": "Palmeras y atardecer", "estilo": "acuarela"}, {"id": "persona-1", "tema": "una persona o mascota", "txt": "Retrato de mascota", "estilo": "realismo"}, {"id": "persona-2", "tema": "una persona o mascota", "txt": "Silueta de huella de mascota", "estilo": "minimalista"}, {"id": "persona-3", "tema": "una persona o mascota", "txt": "Retrato en blanco y negro", "estilo": "realismo"}, {"id": "simbolos-1", "tema": "símbolos", "txt": "Ojo protector", "estilo": "blackwork"}, {"id": "simbolos-2", "tema": "símbolos", "txt": "Luna y estrellas", "estilo": "fine line"}, {"id": "simbolos-3", "tema": "símbolos", "txt": "Corazón tradicional", "estilo": "tradicional"}, {"id": "espiritual-1", "tema": "algo espiritual", "txt": "Rosario o cruz delicada", "estilo": "fine line"}, {"id": "espiritual-2", "tema": "algo espiritual", "txt": "Mandala", "estilo": "geometrico"}, {"id": "espiritual-3", "tema": "algo espiritual", "txt": "Manos en oración", "estilo": "realismo"}, {"id": "palabras-1", "tema": "palabras o fechas", "txt": "Nombre en letra cursiva", "estilo": "lettering"}, {"id": "palabras-2", "tema": "palabras o fechas", "txt": "Fecha en números romanos", "estilo": "minimalista"}, {"id": "palabras-3", "tema": "palabras o fechas", "txt": "Frase corta en letra fina", "estilo": "lettering"}, {"id": "formas-1", "tema": "formas abstractas", "txt": "Figuras geométricas", "estilo": "geometrico"}, {"id": "formas-2", "tema": "formas abstractas", "txt": "Patrón en negro sólido", "estilo": "blackwork"}, {"id": "formas-3", "tema": "formas abstractas", "txt": "Trazos sueltos de color", "estilo": "acuarela"}];
+
+const G_MOTIVO = [['memoria','Recordar a alguien'],['etapa','Una etapa o un logro'],['gusto','Algo que me gusta'],['estetico','Solo que se vea bien']];
+const G_TEMAS = [['flores','Flores y plantas'],['animales','Animales'],['el mar','Mar y naturaleza'],
+  ['una persona o mascota','Personas o mascotas'],['símbolos','Símbolos y amuletos'],['algo espiritual','Fe y espiritualidad'],
+  ['palabras o fechas','Palabras o fechas'],['formas abstractas','Formas abstractas']];
+const G_SENSA = [['delicado','Delicado'],['fuerte','Fuerte, que se note'],['alegre','Alegre, con color'],['sobrio','Sobrio y sencillo']];
+const G_VIS = [['visible','Que se vea'],['oculto','Que se pueda tapar'],['igual','Me da igual']];
+const SUGERIDOS = { delicado:['fine line','minimalista'], fuerte:['tradicional','blackwork'], alegre:['acuarela','tradicional'], sobrio:['minimalista','lettering'] };
+const ZONAS_SUG = { visible:'antebrazo, brazo, pantorrilla o mano', oculto:'omóplato, espalda, costillas o muslo' };
+
+opciones($('gMotivo'), G_MOTIVO, v => S.g.motivo === v, v => S.g.motivo = S.g.motivo === v ? null : v);
+opciones($('gTemas'), G_TEMAS, v => S.g.temas.has(v), v => S.g.temas.has(v) ? S.g.temas.delete(v) : S.g.temas.add(v));
+opciones($('gSensa'), G_SENSA, v => S.g.sensa === v, v => S.g.sensa = S.g.sensa === v ? null : v);
+opciones($('gVis'), G_VIS, v => S.g.vis === v, v => S.g.vis = v);
+opciones($('gPrimero'), [['si','Sí'],['no','No']], v => S.g.primero === v, v => S.g.primero = v);
+$('gDetalle').oninput = e => S.g.detalle = e.target.value;
+$('noSe').onclick = () => {
+  const abrir = $('guia').hidden; $('guia').hidden = !abrir;
+  $('noSe').setAttribute('aria-expanded', abrir); $('noSe').setAttribute('aria-pressed', abrir);
+};
+
+let temasPintados = '';
+function pintarEjemplos() {
+  const clave = [...S.g.temas].sort().join('|');
+  const cont = $('gEjemplos');
+  if (clave === temasPintados) {
+    cont.querySelectorAll('.ejemplo').forEach(c => {
+      const si = S.ejemplos.has(c.dataset.id); c.classList.toggle('si', si);
+      c.querySelector('button').textContent = si ? 'Me gusta ✓' : 'Me gusta';
+      c.querySelector('button').setAttribute('aria-pressed', si);
+    });
+    return;
+  }
+  temasPintados = clave; cont.innerHTML = '';
+  if (!S.g.temas.size) return;
+  const t = document.createElement('p'); t.className = 'ejemplos-tit';
+  t.textContent = 'Ejemplos para inspirarse. Toque «Me gusta» en los que le atraen.'; cont.appendChild(t);
+  const n = document.createElement('p'); n.className = 'nota'; n.style.margin = '2px 0 0';
+  n.textContent = 'Son ejemplos de cada tema, no trabajos de Rosario. Ella hace su propio diseño a partir de lo que le guste.'; cont.appendChild(n);
+  const grid = document.createElement('div'); grid.className = 'ejemplos'; cont.appendChild(grid);
+  for (const x of DEMOS.filter(x => S.g.temas.has(x.tema))) {
+    const c = document.createElement('div'); c.className = 'ejemplo'; c.dataset.id = x.id;
+    const img = document.createElement('img'); img.loading = 'lazy'; img.alt = `Ejemplo: ${x.txt}`; img.src = `media/temas/${x.id}.webp`;
+    img.onerror = () => { const f = document.createElement('div'); f.className = 'falta'; f.textContent = `${x.txt} (${x.id})`; img.replaceWith(f); };
+    const pie = document.createElement('div'); pie.className = 'pie'; pie.textContent = x.txt;
+    const est = document.createElement('small'); est.textContent = ESTILOS.find(e => e[0] === x.estilo)[1]; pie.appendChild(est);
+    const b = document.createElement('button'); b.type = 'button';
+    b.onclick = () => { S.ejemplos.has(x.id) ? S.ejemplos.delete(x.id) : S.ejemplos.add(x.id); pintar(); };
+    c.append(img, pie, b); grid.appendChild(c);
+  }
+  pintarEjemplos();
+}
+
+function lista(xs) { return xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1]; }
+$('armar').onclick = () => {
+  const g = S.g, msg = $('armarMsg');
+  if (!g.motivo && !g.temas.size && !g.detalle.trim() && !g.sensa) {
+    msg.className = 'msg err'; msg.textContent = 'Conteste al menos qué quiere que represente o qué temas le llaman.'; return;
+  }
+  const inicio = { memoria:'Quiero un tatuaje en memoria de alguien', etapa:'Quiero un tatuaje que represente una etapa de mi vida',
+                   gusto:'Quiero un tatuaje de algo que me gusta', estetico:'Quiero un tatuaje que se vea bien' }[g.motivo] || 'Quiero un tatuaje';
+  let t = inicio;
+  if (g.temas.size) t += ', con ' + lista([...g.temas]);
+  if (g.detalle.trim()) t += ` (${g.detalle.trim()})`;
+  t += '.';
+  if (g.sensa) t += ' Que se sienta ' + { delicado:'delicado', fuerte:'fuerte, que se note', alegre:'alegre y con color', sobrio:'sobrio y sencillo' }[g.sensa] + '.';
+  if (g.vis === 'visible') t += ' Quiero que se vea.';
+  if (g.vis === 'oculto') t += ' Prefiero una zona que pueda tapar con la ropa.';
+  if (g.primero === 'si') t += ' Es mi primer tatuaje.';
+  t += ' Me gustaría que Rosario me recomiende el diseño.';
+  S.idea = t; $('idea').value = t; g.usada = true;
+
+  let extra = '';
+  const deEjemplos = [...new Set(DEMOS.filter(x => S.ejemplos.has(x.id)).map(x => x.estilo))];
+  if ((g.sensa || deEjemplos.length) && !S.estilos.size) {
+    (deEjemplos.length ? deEjemplos.slice(0, 3) : SUGERIDOS[g.sensa]).forEach(e => S.estilos.add(e));
+    opciones($('estilos'), ESTILOS, v => S.estilos.has(v), v => S.estilos.has(v) ? S.estilos.delete(v) : S.estilos.add(v));
+    extra = ' En el paso 2 marcamos estilos que van con lo que eligió.';
+  }
+  if (g.sensa === 'alegre' && !S.colorElegido) {
+    S.color = 'color';
+    opciones($('color'), [['negro','Negro y gris'],['color','A color']], v => S.color === v, v => { S.color = v; S.colorElegido = true; });
+    extra += ' En el paso 5 dejamos la tinta a color.';
+  }
+  msg.className = 'msg ok';
+  msg.textContent = 'Listo: escribimos una primera idea arriba. Cámbiela como quiera.' + extra;
+  pintar();
+};
+
+/* ---------- figura ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function dibujarCuerpo() {
+  const svg = $('cuerpo'); svg.innerHTML = '';
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('filter', 'url(#calco)'); svg.appendChild(g);
+  const cab = document.createElementNS(NS, 'circle');
+  Object.entries({ cx: 100, cy: 32, r: 22, class: 'trazo' }).forEach(([k, v]) => cab.setAttribute(k, v));
+  g.appendChild(cab);
+  for (const [zona, forma, a, b, c, d] of FIGURAS[S.vista]) {
+    const el = document.createElementNS(NS, forma);
+    const attrs = forma === 'rect' ? { x: a, y: b, width: c, height: d, rx: Math.min(c, d) / 3 } : { cx: a, cy: b, rx: c, ry: d };
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    el.setAttribute('class', 'z' + (zona === S.zona ? ' sel' : ''));
+    el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', ZONAS[zona]);
+    const elegir = () => { S.zona = zona; dibujarCuerpo(); pintar(); };
+    el.addEventListener('click', elegir);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(); } });
+    g.appendChild(el);
+  }
+}
+dibujarCuerpo();
+
+/* ---------- referencias ---------- */
+$('refs').onchange = e => {
+  for (const f of [...e.target.files].slice(0, 5 - S.refs.length)) S.refs.push({ url: URL.createObjectURL(f), uso: 'el estilo' });
+  e.target.value = ''; dibujarRefs(); actualizarSobre(); pintar();
+};
+function dibujarRefs() {
+  const cont = $('listaRefs'); cont.innerHTML = '';
+  S.refs.forEach((r, i) => {
+    const d = document.createElement('div'); d.className = 'ref';
+    const img = document.createElement('img'); img.src = r.url; img.alt = `Referencia ${i + 1}`;
+    const sel = document.createElement('select'); sel.setAttribute('aria-label', `Qué le gusta de la referencia ${i + 1}`);
+    for (const o of ['el estilo','la composición','solo un elemento','copiarlo tal cual']) sel.add(new Option(`Me gusta: ${o}`, o, false, o === r.uso));
+    sel.onchange = () => { r.uso = sel.value; pintar(); };
+    const x = document.createElement('button'); x.className = 'x'; x.type = 'button'; x.textContent = '×';
+    x.setAttribute('aria-label', `Quitar referencia ${i + 1}`);
+    x.onclick = () => { URL.revokeObjectURL(r.url); S.refs.splice(i, 1); dibujarRefs(); actualizarSobre(); pintar(); };
+    d.append(img, x, sel); cont.appendChild(d);
+  });
+}
+
+/* ---------- vista sobre la piel ---------- */
+let pos = { x: 0, y: 0 }, hayPiel = false;
+$('piel').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  $('pielImg').src = URL.createObjectURL(f); hayPiel = true;
+  $('escenario').style.display = 'block'; pos = { x: 0, y: 0 }; actualizarSobre();
+};
+function actualizarSobre() {
+  const hay = S.refs.length > 0 && hayPiel;
+  $('sobreImg').hidden = !hay; $('escalaCtl').hidden = !hay;
+  $('pielNota').textContent = S.refs.length
+    ? 'Ponemos su primera foto de referencia encima. Arrástrela para moverla.'
+    : 'Agregue una foto de referencia en el paso 1 para verla encima de su piel.';
+  if (hay) { $('sobreImg').src = S.refs[0].url; moverSobre(); }
+}
+function moverSobre() {
+  const o = $('sobreImg');
+  o.style.width = $('escala').value + '%';
+  o.style.transform = `translate(calc(-50% + ${pos.x}px), calc(-50% + ${pos.y}px))`;
+}
+$('escala').oninput = moverSobre;
+(() => {
+  const o = $('sobreImg'); let ini = null;
+  o.addEventListener('pointerdown', e => { e.preventDefault(); ini = { x: e.clientX - pos.x, y: e.clientY - pos.y }; o.setPointerCapture(e.pointerId); o.style.cursor = 'grabbing'; });
+  o.addEventListener('pointermove', e => { if (!ini) return; pos = { x: e.clientX - ini.x, y: e.clientY - ini.y }; moverSobre(); });
+  const fin = () => { ini = null; o.style.cursor = 'grab'; };
+  o.addEventListener('pointerup', fin); o.addEventListener('pointercancel', fin);
+})();
+
+/* ---------- campos ---------- */
+$('idea').oninput = e => { S.idea = e.target.value; pintar(); };
+$('cuando').oninput = e => { S.cuando = e.target.value; pintar(); };
+$('nombre').oninput = e => { S.nombre = e.target.value; pintar(); };
+$('cm').oninput = e => { S.cm = +e.target.value; S.tocoTamano = true; pintar(); };
+
+$('aplicar').onclick = () => {
+  const code = $('cupon').value.trim().toUpperCase(), c = CONFIG.cupones[code], msg = $('cuponMsg');
+  S.cupon = null; msg.className = 'msg';
+  if (!code) msg.textContent = '';
+  else if (!c) { msg.className = 'msg err'; msg.textContent = `El cupón ${code} no existe. Revise cómo está escrito.`; }
+  else if (new Date(c.vence + 'T23:59:59') < new Date()) { msg.className = 'msg err'; msg.textContent = `El cupón ${code} venció el ${c.vence}.`; }
+  else {
+    S.cupon = code; const q = cotizar(); msg.className = 'msg ok';
+    msg.textContent = q.dHi > 0 ? `Cupón aplicado: ${c.nota}.` : `El cupón es válido, pero este tatuaje ya está en el precio mínimo de ${dinero(CONFIG.minimo)}.`;
+  }
+  pintar();
+};
+
+function ir(n) { S.paso = Math.min(TOTAL, Math.max(1, n)); history.replaceState(null, '', '#paso=' + S.paso); pintar(); scrollTo(0, 0); }
+$('atras').onclick = () => ir(S.paso - 1);
+$('sig').onclick = () => ir(S.paso + 1);
+
+/* ---------- ficha ---------- */
+function datosFicha(q) {
+  const d = [];
+  d.push(['Idea', S.idea.trim() || 'Sin descripción']);
+  if (S.g.motivo) d.push(['Significado', G_MOTIVO.find(m => m[0] === S.g.motivo)[1]]);
+  if (S.g.primero === 'si') d.push(['Primer tatuaje', 'Sí']);
+  if (S.ejemplos.size) d.push(['Ejemplos que le gustaron', DEMOS.filter(x => S.ejemplos.has(x.id)).map(x => `${x.txt} (${x.id})`).join(' · ')]);
+  d.push(['Estilo', [...S.estilos].map(v => ESTILOS.find(e => e[0] === v)[1]).join(', ') || 'Sin definir']);
+  d.push(['Detalle', S.detalle]);
+  d.push(['Zona', S.zona ? ZONAS[S.zona] : 'Sin definir']);
+  d.push(['Tamaño', `${S.cm} cm`]);
+  d.push(['Tinta', (S.color === 'color' ? 'A color' : 'Negro y gris') + (S.cover ? ', tapar tatuaje viejo' : '')]);
+  if (S.refs.length) d.push(['Referencias', S.refs.map((r, i) => `${i + 1}: ${r.uso}`).join(' · ')]);
+  if (S.cuando.trim()) d.push(['Fecha', S.cuando.trim()]);
+  if (S.paso >= 4 || S.tocoTamano) d.push(['Estimado', rango(q.lo, q.hi) + (q.sesiones ? ` (${q.sesiones} sesión${q.sesiones > 1 ? 'es' : ''})` : '') + (q.consultar ? ', pieza grande por confirmar' : '')]);
+  d.push(['Lugar', LUGARES.find(l => l[0] === S.lugar)[1]]);
+  d.push(['Fotos para redes', S.permiso ? 'Sí, sin la cara' : 'No']);
+  if (S.origen) d.push(['Llegó por', S.origen]);
+  if (S.cupon && q.dHi > 0) d.push(['Cupón', `${S.cupon}: −${rango(q.dLo, q.dHi)}, total ${rango(q.fLo, q.fHi)}`]);
+  return d;
+}
+function textoFicha(q, tipo = 'consulta') {
+  const c = CONFIG.consulta;
+  if (tipo === 'cotizacion') {
+    return `COTIZACIÓN${S.nombre.trim() ? ' de ' + S.nombre.trim() : ''} (solo estoy cotizando)\n`
+      + datosFicha(q).map(([k, v]) => `${k}: ${v}`).join('\n');
+  }
+  const titulo = `CONSULTA · Ficha de tatuaje${S.nombre.trim() ? ' de ' + S.nombre.trim() : ''}`;
+  const extra = `\n\nReservé una consulta de ${c.minutos} minutos en su agenda. Le mando el comprobante de SINPE por ${dinero(c.precio)}`
+    + (S.refs.length ? ` y ${S.refs.length} foto${S.refs.length > 1 ? 's' : ''} de referencia.` : '.');
+  return titulo + '\n' + datosFicha(q).map(([k, v]) => `${k}: ${v}`).join('\n') + extra;
+}
+$('permiso').onchange = e => { S.permiso = e.target.checked; pintar(); };
+function abrirWhatsApp(texto) {
+  const t = encodeURIComponent(texto);
+  window.open(CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${t}` : `https://wa.me/?text=${t}`, '_blank', 'noopener');
+}
+$('recibir').onclick = () => abrirWhatsApp(textoFicha(cotizar(), 'cotizacion'));
+$('guardar').onclick = async () => {
+  const q = cotizar();
+  const texto = 'Mi cotización en rosario.tattoo\n' + datosFicha(q).map(([k, v]) => `${k}: ${v}`).join('\n');
+  const msg = $('guardarMsg');
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Mi cotización · rosario.tattoo', text: texto }); msg.textContent = ''; }
+    else { await navigator.clipboard.writeText(texto); msg.className = 'msg ok'; msg.textContent = 'Cotización copiada. Péguela en sus notas o en un chat.'; }
+  } catch (e) {
+    if (e.name !== 'AbortError') { msg.className = 'msg err'; msg.textContent = 'No se pudo copiar. Tome una captura de pantalla de esta página.'; }
+  }
+};
+function pintarConsulta() {
+  const c = CONFIG.consulta;
+  document.querySelectorAll('.cPrecio').forEach(el => el.textContent = dinero(c.precio));
+  $('consultaTxt').textContent = `¿Quiere que Rosario revise su idea, le recomiende y le haga sus preguntas? Reserve una videollamada de ${c.minutos} minutos por ${dinero(c.precio)}.`
+    + (c.seRebaja ? ` Si después se hace el tatuaje con ella, los ${dinero(c.precio)} se rebajan del precio.` : '')
+    + (S.g.usada ? ' Si todavía no tiene clara la idea, la consulta es justamente para eso: Rosario le propone opciones.' : '');
+  $('agendaPaso').innerHTML = c.agenda
+    ? `<a href="${encodeURI(c.agenda)}" target="_blank" rel="noopener">Abrir la agenda</a>. Le llega un correo con la hora y el link de la videollamada.`
+    : '<span class="pendiente">Pendiente: link de la agenda de citas.</span>';
+  $('sinpePaso').innerHTML = c.sinpe
+    ? `al número <b>${c.sinpe.replace(/[^0-9 -]/g, '')}</b>.`
+    : '<span class="pendiente">Pendiente: número de SINPE.</span>';
+}
+pintarConsulta();
+$('enviar').onclick = () => abrirWhatsApp(textoFicha(cotizar(), 'consulta'));
+
+/* ---------- pintar ---------- */
+function pintar() {
+  document.querySelectorAll('section.paso').forEach(s => s.classList.toggle('activo', +s.dataset.paso === S.paso));
+  $('progreso').innerHTML = Array.from({ length: TOTAL }, (_, i) => `<i class="${i < S.paso ? 'on' : ''}"></i>`).join('');
+  $('pasoN').textContent = `Paso ${S.paso} de ${TOTAL}: ${NOMBRES_PASO[S.paso - 1]}`;
+  $('atras').style.visibility = S.paso === 1 ? 'hidden' : 'visible';
+  $('sig').hidden = S.paso === TOTAL;
+  $('lugarNota').hidden = S.lugar === 'estudio';
+  { const qq = cotizar(); $('grandeNota').hidden = !(qq.sesiones >= 2); }
+  $('coverNota').hidden = !S.cover;
+
+  const zm = CONFIG.zonasDificiles[S.zona];
+  $('zonaTxt').innerHTML = S.zona
+    ? `<b>${ZONAS[S.zona]}</b>${zm ? `<br><span class="recargo">${pct(zm)}</span><p class="nota">Es una zona más sensible y la piel es más difícil de trabajar.</p>` : ''}`
+    : '<span class="nota">Todavía no ha elegido zona. Si es en la espalda, cambie a la vista de espalda.</span>';
+
+  pintarEjemplos();
+  const sug = [];
+  if (ZONAS_SUG[S.g.vis]) sug.push(`Para algo que ${S.g.vis === 'visible' ? 'se vea' : 'se pueda tapar'}: ${ZONAS_SUG[S.g.vis]}.`);
+  if (S.g.primero === 'si') sug.push('Para un primer tatuaje, el brazo, el antebrazo y el muslo son de las zonas que menos duelen.');
+  $('zonaSug').hidden = !sug.length; $('zonaSug').textContent = sug.join(' ');
+  if (typeof pintarConsulta === 'function') pintarConsulta();
+  const q = cotizar();
+  $('cmNum').textContent = `${S.cm} cm`;
+  $('cmCat').textContent = q.nombre;
+  $('diseno').style.width = $('diseno').style.height = S.cm + 'cm';
+  $('lienzo').style.minWidth = $('lienzo').style.minHeight = `max(${S.cm}cm, 8.56cm)`;
+
+  const final = rango(q.fLo, q.fHi) + (q.consultar ? ' o más' : '');
+  $('est').innerHTML = S.paso >= 4 || S.tocoTamano
+    ? `Precio aproximado<b>${final}</b>`
+    : `Precio aproximado<b>desde ${dinero(CONFIG.minimo)}</b>`;
+  $('precio').textContent = final;
+  $('precioSub').textContent = q.sesiones
+    ? `${q.sesiones} sesión${q.sesiones > 1 ? 'es' : ''} de ${CONFIG.sesion.horas} horas${q.consultar ? '. Rosario confirma cuántas.' : '.'}`
+    : 'Una sola sesión.';
+
+  const filas = q.lineas.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`);
+  filas.push(`<tr class="total"><td>Precio estándar</td><td>${rango(q.lo, q.hi)}</td></tr>`);
+  if (S.cupon && q.dHi > 0) filas.push(`<tr><td>Cupón ${S.cupon}</td><td style="color:var(--verde)">−${rango(q.dLo, q.dHi)}</td></tr>`,
+    `<tr class="total"><td>Total con descuento</td><td>${rango(q.fLo, q.fHi)}</td></tr>`);
+  $('desglose').innerHTML = filas.join('');
+
+  for (const id of ['ficha', 'fichaLat']) {
+    const f = $(id); f.innerHTML = '';
+    const h = document.createElement('h3'); h.textContent = 'Ficha de tatuaje' + (S.nombre.trim() ? ' de ' + S.nombre.trim() : '');
+    const dl = document.createElement('dl');
+    for (const [k, v] of datosFicha(q)) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; dl.append(dt, dd); }
+    f.append(h, dl);
+  }
+  $('precioLat').textContent = S.paso >= 4 || S.tocoTamano ? final : `Desde ${dinero(CONFIG.minimo)}`;
+  $('lateral').style.visibility = S.paso === TOTAL ? 'hidden' : 'visible';
+}
+
+const m = location.hash.match(/paso=(\d)/);
+if (m) S.paso = Math.min(TOTAL, Math.max(1, +m[1]));
+{ const c = (new URLSearchParams(location.search).get('cupon') || '').replace(/[^a-z0-9]/gi, '').slice(0, 20);
+  if (c) { $('cupon').value = c; $('aplicar').onclick(); } }
+actualizarSobre();
+pintar();
+</script>

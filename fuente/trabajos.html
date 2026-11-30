@@ -1,0 +1,40 @@
+<!-- titulo: Trabajos · rosario.tattoo -->
+<!-- descripcion: Tatuajes hechos por Rosario en Guácimo: fine line, tradicional, letras, blackwork y más. Vea su trabajo por estilo. -->
+<!-- menu: Trabajos -->
+<div class="envoltura">
+  <div class="cabeza">
+    <h1>Trabajos</h1>
+    <p class="entrada">Todo lo que ve acá lo hizo Rosario. Filtre por el estilo que le interesa.</p>
+  </div>
+  <div class="filtros" id="filtros">
+    <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+    <button type="button" data-f="fine-line" aria-pressed="false">Fine line</button>
+    <button type="button" data-f="tradicional" aria-pressed="false">Tradicional</button>
+    <button type="button" data-f="letras" aria-pressed="false">Letras</button>
+    <button type="button" data-f="blackwork" aria-pressed="false">Blackwork</button>
+    <button type="button" data-f="realismo" aria-pressed="false">Realismo</button>
+    <button type="button" data-f="cover-up" aria-pressed="false">Cover-up</button>
+  </div>
+  <!-- Cada foto: <figure data-estilo="fine-line"><img src="{pre}media/trabajos/archivo.webp" alt="Descripción del tatuaje" loading="lazy"></figure>
+       Solo fotos de trabajos de Rosario. Las imágenes de Envato no van en esta página. -->
+  <div class="rejilla" id="galeria">
+    <div class="foto-pendiente" data-estilo="fine-line">Fine line · foto de Rosario</div>
+    <div class="foto-pendiente" data-estilo="tradicional">Tradicional · foto de Rosario</div>
+    <div class="foto-pendiente" data-estilo="letras">Letras · foto de Rosario</div>
+    <div class="foto-pendiente" data-estilo="blackwork">Blackwork · foto de Rosario</div>
+    <div class="foto-pendiente" data-estilo="realismo">Realismo · foto de Rosario</div>
+    <div class="foto-pendiente" data-estilo="cover-up">Cover-up · antes y después</div>
+  </div>
+  <section class="bloque">
+    <h2>¿Le gustó un estilo?</h2>
+    <p><a class="btn pri" href="{pre}cotizar.html">Cotizar mi tatuaje</a></p>
+  </section>
+</div>
+<script>
+  const botones = document.querySelectorAll('#filtros button');
+  botones.forEach(b => b.addEventListener('click', () => {
+    botones.forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('#galeria [data-estilo]').forEach(el =>
+      el.hidden = b.dataset.f !== 'todos' && el.dataset.estilo !== b.dataset.f);
+  }));
+</script>

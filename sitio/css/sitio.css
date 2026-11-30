@@ -1,0 +1,157 @@
+/* rosario.tattoo — estilos compartidos del sitio (el cotizador trae los suyos) */
+:root{
+  /* Colores del logo «Art Tattoo Rosario». Los nombres --violeta* se conservan por compatibilidad:
+     --violeta es ahora el color principal (verde selva). */
+  --papel:#F5EEE1; --hoja:#FFFCF6; --violeta:#4F6040; --violeta-suave:#E4E8D8;
+  --tinta:#18190E; --gris:#5F6155; --linea:#DDD2BC; --verde:#2F6B3A; --alerta:#963337; --rojo:#963337;
+  --gotica:"Grenze Gotisch", Georgia, serif;
+  --texto:"Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+  --ancho:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 var(--texto)}
+:focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
+img,video{max-width:100%;display:block}
+a{color:var(--violeta)}
+.envoltura{max-width:var(--ancho);margin:0 auto;padding:0 20px}
+
+/* encabezado */
+.sitio-top{border-bottom:1.5px solid var(--linea);background:var(--papel)}
+.sitio-top .envoltura{display:flex;align-items:center;gap:28px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;font-family:var(--gotica);font-weight:700;font-size:30px;line-height:1;color:var(--tinta);text-decoration:none}
+.marca img{width:44px;height:44px;flex:none}
+.marca-txt span{color:var(--rojo)}
+.menu{display:flex;gap:4px 18px;flex-wrap:wrap;flex:1}
+.menu a{color:var(--tinta);text-decoration:none;font-size:15px;padding:4px 0;border-bottom:2px solid transparent}
+.menu a:hover{border-bottom-color:var(--linea)}
+.menu a[aria-current=page]{border-bottom-color:var(--violeta)}
+.btn{display:inline-block;border:0;border-radius:4px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--violeta);color:#fff}
+.btn.sec{background:transparent;color:var(--tinta);border:1.5px solid var(--linea)}
+@media (max-width:760px){
+  .sitio-top .envoltura{gap:10px}
+  .menu{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .menu a{white-space:nowrap}
+}
+
+/* tipografía */
+h1,h2,h3{font-family:var(--gotica);font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,8vw,76px)}
+h2{font-size:clamp(32px,5vw,44px);margin-bottom:12px}
+h3{font-size:26px;margin-bottom:6px}
+.entrada{font-size:20px;color:var(--gris);max-width:56ch;margin:14px 0 0}
+.prosa{max-width:68ch}
+.prosa p,.prosa li{margin:0 0 12px}
+.prosa h2{margin-top:40px}
+.nota{font-size:14px;color:var(--gris)}
+
+section.bloque{padding:56px 0;border-bottom:1.5px dashed var(--linea)}
+section.bloque:last-of-type{border-bottom:0}
+.cabeza{padding:48px 0 32px}
+
+/* portada */
+.portada{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;color:#fff;background:#2b3324;overflow:hidden}
+.portada video,.portada .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portada .poster{background:repeating-linear-gradient(45deg,#2b3324 0 14px,#323b2a 14px 28px)}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,25,14,.85),rgba(24,25,14,.15) 60%)}
+.portada .envoltura{position:relative;z-index:1;padding-bottom:48px;width:100%}
+.portada h1{color:#fff;max-width:14ch}
+.portada .entrada{color:#ece6d6}
+.portada .acciones{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.portada .btn.sec{color:#fff;border-color:rgba(255,255,255,.5)}
+.credito{position:absolute;right:12px;bottom:8px;z-index:1;font-size:11px;color:#c9c2ae}
+
+/* rejillas */
+.rejilla{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.pieza{background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;padding:18px}
+.pieza p{margin:6px 0 0;color:var(--gris);font-size:15px}
+.foto-pendiente{aspect-ratio:4/5;border:2px dashed var(--violeta);border-radius:4px;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:16px;color:var(--violeta);font-size:14px;background:repeating-linear-gradient(45deg,transparent 0 8px,var(--violeta-suave) 8px 10px)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filtros button{border:1.5px solid var(--linea);background:var(--hoja);border-radius:4px;padding:8px 14px;font:inherit;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--violeta);border-color:var(--violeta);color:#fff}
+
+/* dos columnas */
+.dos{display:grid;gap:40px;grid-template-columns:1fr}
+@media (min-width:880px){.dos{grid-template-columns:1fr 1fr}}
+
+/* tabla gira */
+table.gira{width:100%;border-collapse:collapse;background:var(--hoja);border:1.5px solid var(--linea)}
+table.gira th,table.gira td{padding:12px 14px;border-bottom:1.5px dashed var(--linea);text-align:left}
+table.gira th{font-weight:700;font-size:15px;color:var(--gris)}
+code.cupon{font:700 15px var(--texto);color:var(--violeta);border:1.5px dashed var(--violeta);padding:1px 8px;border-radius:4px}
+
+/* preguntas */
+details{background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;margin-bottom:8px}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--violeta);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details > div{padding:0 18px 14px}
+.grupo{margin-top:36px}
+.grupo h2{font-size:30px}
+
+/* línea de tiempo de cuidados */
+ol.dias{list-style:none;padding:0;margin:0;border-left:2px dashed var(--violeta)}
+ol.dias li{position:relative;padding:0 0 26px 26px}
+ol.dias li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--violeta)}
+ol.dias b{display:block;font-size:18px}
+
+/* aviso médico / pendiente */
+.aviso{padding:14px 16px;border-left:3px solid var(--violeta);background:var(--hoja);margin:20px 0}
+.pendiente{background:#fff2b8;outline:1px dashed #c9a400;padding:0 4px;border-radius:2px}
+
+/* blog */
+.articulos{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.articulo{background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;padding:20px;text-decoration:none;color:var(--tinta);display:block}
+.articulo:hover{border-color:var(--violeta)}
+.articulo p{color:var(--gris);margin:6px 0 0;font-size:15px}
+.articulo .estado{font-size:13px;color:var(--gris);margin-top:10px}
+
+/* llamado final y pie */
+.llamado{background:var(--tinta);color:#fff;padding:56px 0}
+.llamado h2{color:#fff}
+.llamado p{color:#d8d1bd;max-width:52ch}
+footer{padding:32px 0 48px;color:var(--gris);font-size:14px}
+footer .envoltura{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){.portada video{display:none}}
+
+/* guía de estilos y test */
+.test{background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;padding:24px;margin-bottom:8px}
+.pregunta{margin-bottom:22px}
+.pregunta h3{font-size:24px;margin-bottom:10px}
+#faltan{margin:0}
+.resultado{background:var(--tinta);color:#F5EEE1;border-radius:4px;padding:28px 24px;margin:16px 0 8px;scroll-margin-top:16px}
+.resultado h2{color:#fff;margin-bottom:6px}
+.resultado .resumen{color:#D8D0BA;margin:0 0 20px;max-width:70ch}
+.resultado .cambiar{color:#F5EEE1;white-space:nowrap}
+.resultado .aviso{color:var(--tinta)}
+.recs{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:760px){.recs{grid-template-columns:1fr 1fr}}
+.rec{background:var(--hoja);color:var(--tinta);border-radius:4px;overflow:hidden;display:grid;grid-template-columns:110px 1fr}
+.rec .rec-img{aspect-ratio:auto;border:0;border-radius:0;font-size:12px;min-height:100%}
+.rec .rec-txt{padding:16px 18px}
+.rec .rango{display:inline-block;font-size:13px;font-weight:700;background:var(--rojo);color:#fff;padding:2px 9px;border-radius:3px}
+.rec.segunda .rango{background:var(--violeta-suave);color:var(--violeta)}
+.rec h3{font-size:30px;margin:8px 0 4px}
+.rec .que{margin:0 0 8px}
+.rec .porque{font-size:14px;color:var(--gris);margin:0 0 12px}
+.rec .acciones{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0}
+@media (max-width:480px){.rec{grid-template-columns:1fr}.rec .rec-img{min-height:110px}}
+article.estilo{display:grid;gap:24px;grid-template-columns:1fr;padding:28px 0;border-bottom:1.5px dashed var(--linea)}
+@media (min-width:760px){article.estilo{grid-template-columns:260px 1fr}}
+article.estilo figure{margin:0}
+article.estilo figcaption{margin-top:6px}
+article.estilo h3{font-size:32px}
+article.estilo .que{font-size:18px;margin:4px 0 14px}
+dl.datos{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0 0 16px;font-size:15px}
+dl.datos dt{color:var(--gris)} dl.datos dd{margin:0}
+
+/* franja del Programa Semilla / SBD (se activa en construir.py: APOYO_SBD) */
+.apoyo-sbd{background:#fff;border-top:1.5px solid var(--linea);padding:18px 0 22px}
+.apoyo-sbd .envoltura{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.apoyo-sbd p{margin:0;font-size:13px;color:var(--gris);max-width:52ch}
+.logos-sbd{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.logos-sbd img{height:44px;width:auto}
+.logo-falta{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 12px;border:1.5px dashed var(--linea);font-size:12px;color:var(--gris);border-radius:4px}

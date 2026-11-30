@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de estilos de tatuaje · rosario.tattoo</title>
+<meta name="description" content="Fine line, tradicional, realismo, blackwork, letras y más: qué es cada estilo, cómo envejece, qué tamaño necesita y un test para saber cuál es para usted.">
+<link rel="canonical" href="https://rosario.tattoo/estilos.html">
+<meta property="og:title" content="Guía de estilos de tatuaje · rosario.tattoo">
+<meta property="og:description" content="Fine line, tradicional, realismo, blackwork, letras y más: qué es cada estilo, cómo envejece, qué tamaño necesita y un test para saber cuál es para usted.">
+<meta property="og:url" content="https://rosario.tattoo/estilos.html">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/sitio.css">
+<link rel="apple-touch-icon" href="media/marca/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="media/marca/logo-circular-512.png">
+<script>try{const o=(new URLSearchParams(location.search).get('origen')||'').replace(/[^a-z0-9-]/gi,'').slice(0,30);if(o)localStorage.setItem('origen',o)}catch(e){}</script>
+
+
+</head>
+<body>
+<header class="sitio-top"><div class="envoltura"><a class="marca" href="index.html"><img src="media/marca/logo-circular-512.png" alt="" width="44" height="44"><span class="marca-txt">rosario<span>.</span>tattoo</span></a><nav class="menu" aria-label="Principal"><a href="index.html">Inicio</a><a href="cotizar.html">Cotizar</a><a href="estilos.html" aria-current=page>Estilos</a><a href="trabajos.html">Trabajos</a><a href="murales.html">Murales</a><a href="tienda.html">Tienda</a><a href="gira.html">Gira</a><a href="rosario.html">Rosario</a><a href="blog/index.html">Blog</a></nav><a class="btn pri" href="cotizar.html">Cotizar</a></div></header>
+<main>
+<div class="envoltura">
+  <div class="cabeza">
+    <h1>¿Qué estilo es para mí?</h1>
+    <p class="entrada">Cada estilo se ve distinto, envejece distinto y necesita un tamaño distinto. Conteste cuatro preguntas o lea la guía completa.</p>
+  </div>
+
+  <section class="test" id="test" aria-label="Test de estilo">
+    <div class="pregunta" data-p="gusto">
+      <h3>¿Qué le atrae más?</h3>
+      <div class="filtros">
+        <button type="button" data-v="delicado">Líneas finas y delicadas</button>
+        <button type="button" data-v="fuerte">Contornos gruesos y colores fuertes</button>
+        <button type="button" data-v="foto">Sombras, que parezca una foto</button>
+        <button type="button" data-v="negro">Negro sólido y patrones</button>
+        <button type="button" data-v="palabras">Palabras, nombres o fechas</button>
+        <button type="button" data-v="formas">Formas y simetría</button>
+      </div>
+    </div>
+    <div class="pregunta" data-p="tamano">
+      <h3>¿De qué tamaño lo imagina?</h3>
+      <div class="filtros">
+        <button type="button" data-v="pequeno">Pequeño, menos de 8 cm</button>
+        <button type="button" data-v="mediano">Mediano, hasta 15 cm</button>
+        <button type="button" data-v="grande">Grande</button>
+      </div>
+    </div>
+    <div class="pregunta" data-p="color">
+      <h3>¿Color o negro?</h3>
+      <div class="filtros">
+        <button type="button" data-v="negro">Negro y gris</button>
+        <button type="button" data-v="color">A color</button>
+        <button type="button" data-v="igual">Me da igual</button>
+      </div>
+    </div>
+    <div class="pregunta" data-p="tiempo">
+      <h3>¿Qué tanto le importa que se vea igual dentro de 15 años?</h3>
+      <div class="filtros">
+        <button type="button" data-v="mucho">Mucho</button>
+        <button type="button" data-v="normal">Lo normal</button>
+      </div>
+    </div>
+    <p class="nota" id="faltan"></p>
+  </section>
+  <section class="resultado" id="resultado" aria-live="polite" hidden></section>
+
+  <section class="bloque">
+    <h2>Guía de estilos</h2>
+    <p class="nota">Las imágenes de esta página son ejemplos de cada estilo y no son trabajos de Rosario. Lo que ella ya ha hecho está en <a href="trabajos.html">Trabajos</a>.</p>
+    <div id="guia"></div>
+  </section>
+
+  <section class="bloque prosa">
+    <h2>Color y tono de piel</h2>
+    <p>La tinta queda debajo de la piel, así que el tono de piel cambia cómo se ve el color. En pieles más oscuras, los colores claros (amarillo, celeste, pastel) se notan menos, y el negro y los colores intensos se ven mejor. No es una regla para no tatuarse a color: es algo para conversar con Rosario al elegir el diseño.</p>
+    <h2>Tamaño y paso del tiempo</h2>
+    <p>Con los años la tinta se abre un poco dentro de la piel. En un tatuaje muy pequeño con mucho detalle, las líneas terminan juntándose y se ve borroso. Si el diseño tiene muchos detalles, necesita más tamaño.</p>
+    <h2>Zona y desgaste</h2>
+    <p>Las manos, los dedos y los pies se desgastan más rápido porque rozan y se lavan mucho. Ahí conviene un diseño simple, de líneas firmes.</p>
+  </section>
+</div>
+
+<script>
+const ESTILOS = [
+  { id:'fine line', nombre:'Fine line', que:'Líneas muy delgadas, diseños delicados.',
+    envejece:'Con los años las líneas finas se suavizan. Necesita buen tamaño para que no se pierda el detalle.',
+    tamano:'Desde pequeño, si el diseño es simple.', color:'Casi siempre negro.', precio:'Normal; sube si lleva mucho detalle.',
+    sirve:'Flores, siluetas, frases cortas.', noSirve:'Manos y dedos, y diseños con muchos detalles en poco espacio.' },
+  { id:'tradicional', nombre:'Tradicional', que:'Contornos gruesos, pocos colores sólidos y diseños clásicos: golondrinas, rosas, anclas.',
+    envejece:'De los que mejor envejecen: el contorno grueso lo mantiene legible por décadas.',
+    tamano:'Mediano o más.', color:'A color, también en negro.', precio:'Normal.',
+    sirve:'Quien quiere que dure y se lea de lejos.', noSirve:'Quien busca algo delicado.' },
+  { id:'realismo', nombre:'Realismo', que:'Sombras y degradados que imitan una foto: retratos, animales.',
+    envejece:'Necesita tamaño y contraste para que el detalle se mantenga.',
+    tamano:'Grande. Un retrato pequeño pierde la cara.', color:'Negro y gris o a color.', precio:'Alto: lleva varias sesiones.',
+    sirve:'Retratos, mascotas, piezas grandes.', noSirve:'Tatuajes pequeños.' },
+  { id:'blackwork', nombre:'Blackwork', que:'Áreas de negro sólido, patrones y contraste fuerte.',
+    envejece:'Muy bien: el negro sólido es lo que más dura.',
+    tamano:'Mediano o más.', color:'Negro.', precio:'Normal; las áreas grandes de negro toman tiempo.',
+    sirve:'Diseños con mucho impacto, y para tapar tatuajes viejos.', noSirve:'Quien quiere algo sutil.' },
+  { id:'lettering', nombre:'Letras', que:'Nombres, fechas y frases, en letra cursiva, gótica o de imprenta.',
+    envejece:'Bien, si la letra tiene el tamaño suficiente para leerse.',
+    tamano:'Depende del largo del texto. Muy pequeño se vuelve ilegible.', color:'Casi siempre negro.', precio:'Bajo a normal.',
+    sirve:'Nombres, fechas, frases cortas.', noSirve:'Textos largos en poco espacio. Revise bien la ortografía antes de la cita.' },
+  { id:'minimalista', nombre:'Minimalista', que:'Pocas líneas, formas simples, mucho espacio vacío.',
+    envejece:'Bien, por lo simple.', tamano:'Pequeño.', color:'Negro.', precio:'Bajo: suele ser el precio mínimo.',
+    sirve:'Un primer tatuaje.', noSirve:'Quien quiere mucho detalle.' },
+  { id:'acuarela', nombre:'Acuarela', que:'Manchas de color que parecen pintura de acuarela, a veces sin contorno.',
+    envejece:'El color suave se aclara con el sol. Muchos tatuadores agregan un contorno para que el diseño dure.',
+    tamano:'Mediano o más.', color:'A color.', precio:'Normal a alto.',
+    sirve:'Diseños con color y movimiento.', noSirve:'Zonas con mucho sol, si no usa protector.' },
+  { id:'geometrico', nombre:'Geométrico', que:'Líneas rectas, figuras, mandalas y simetría.',
+    envejece:'Bien, si las líneas no son demasiado finas.', tamano:'Mediano o más.', color:'Casi siempre negro.', precio:'Normal; la precisión toma tiempo.',
+    sirve:'Zonas planas: antebrazo, espalda, pantorrilla.', noSirve:'Zonas con curvas fuertes, donde la simetría se deforma.' },
+];
+
+// Puntajes del test: cada respuesta suma a ciertos estilos.
+const PUNTOS = {
+  gusto: { delicado:{'fine line':3,'minimalista':2}, fuerte:{'tradicional':3,'acuarela':1}, foto:{'realismo':3},
+           negro:{'blackwork':3,'geometrico':1}, palabras:{'lettering':3}, formas:{'geometrico':3,'blackwork':1} },
+  tamano: { pequeno:{'minimalista':2,'fine line':1,'lettering':1}, mediano:{'tradicional':1,'geometrico':1,'fine line':1,'acuarela':1},
+            grande:{'realismo':2,'blackwork':1,'tradicional':1} },
+  color: { negro:{'blackwork':1,'fine line':1,'geometrico':1,'lettering':1}, color:{'tradicional':2,'acuarela':2}, igual:{} },
+  tiempo: { mucho:{'tradicional':2,'blackwork':2,'fine line':-1,'acuarela':-1}, normal:{} },
+};
+const resp = {};
+
+document.querySelectorAll('.pregunta').forEach(q => {
+  q.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    q.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    resp[q.dataset.p] = b.dataset.v; resultado();
+  }));
+  q.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+});
+
+// Cómo se dice cada respuesta, para el resumen y para el «por qué» de cada recomendación
+const DICE = {
+  gusto: { delicado:'le atraen las líneas finas', fuerte:'le gustan los contornos gruesos y el color fuerte', foto:'quiere sombras que parezcan una foto',
+           negro:'le gusta el negro sólido', palabras:'quiere palabras, nombres o fechas', formas:'le atraen las formas y la simetría' },
+  tamano: { pequeno:'lo quiere pequeño', mediano:'lo imagina mediano', grande:'lo imagina grande' },
+  color: { negro:'lo prefiere en negro y gris', color:'lo quiere a color', igual:'le da igual el color' },
+  tiempo: { mucho:'quiere que se vea igual por muchos años', normal:'' },
+};
+let completoAntes = false;
+function lista(xs) { return xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1]; }
+function resultado() {
+  const r = document.getElementById('resultado');
+  const faltan = Object.keys(PUNTOS).filter(k => !resp[k]).length;
+  document.getElementById('faltan').textContent = faltan ? `Faltan ${faltan} pregunta${faltan > 1 ? 's' : ''} para ver su resultado.` : '';
+  if (faltan) { r.hidden = true; return; }
+  const total = {};
+  for (const [p, v] of Object.entries(resp)) for (const [e, n] of Object.entries(PUNTOS[p][v])) total[e] = (total[e] || 0) + n;
+  const top = Object.entries(total).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([id]) => ESTILOS.find(e => e.id === id));
+  const resumen = Object.entries(resp).map(([p, v]) => DICE[p][v]).filter(Boolean);
+  r.hidden = false;
+  r.innerHTML = `<h2>Su resultado</h2>
+    <p class="resumen">Según sus respuestas: ${lista(resumen)}. <a href="#test" class="cambiar">Cambiar respuestas</a></p>
+    <div class="recs"></div>`;
+  const cont = r.querySelector('.recs');
+  top.forEach((e, i) => {
+    const razones = Object.entries(resp).filter(([p, v]) => (PUNTOS[p][v][e.id] || 0) > 0).map(([p, v]) => DICE[p][v]).filter(Boolean);
+    const d = document.createElement('article'); d.className = 'rec' + (i ? ' segunda' : '');
+    d.innerHTML = `<div class="rec-img foto-pendiente">Ejemplo de ${e.nombre}</div>
+      <div class="rec-txt"><span class="rango">${i ? 'También le puede gustar' : 'La que más va con usted'}</span>
+      <h3></h3><p class="que"></p>${razones.length ? '<p class="porque"></p>' : ''}
+      <p class="acciones"><a class="btn pri" href="cotizar.html?estilo=${encodeURIComponent(e.id)}">Cotizar en este estilo</a>
+      <a href="#${e.id.replace(' ', '-')}">Ver la ficha del estilo</a></p></div>`;
+    d.querySelector('h3').textContent = e.nombre; d.querySelector('.que').textContent = e.que;
+    if (razones.length) d.querySelector('.porque').textContent = 'Por qué: ' + lista(razones) + '.';
+    cont.appendChild(d);
+  });
+  if (resp.tamano === 'pequeno' && resp.gusto === 'foto')
+    cont.insertAdjacentHTML('beforebegin', '<p class="aviso">El realismo necesita tamaño: en pequeño se pierde el detalle. Converse con Rosario sobre hacerlo más grande o más simple.</p>');
+  if (!completoAntes) {
+    completoAntes = true;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    r.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+  }
+}
+resultado();
+
+const guia = document.getElementById('guia');
+for (const e of ESTILOS) {
+  const s = document.createElement('article'); s.className = 'estilo'; s.id = e.id.replace(' ', '-');
+  s.innerHTML = `
+    <!-- Foto de Envato: <img src="media/estilos/${e.id.replace(' ', '-')}.webp" alt="Ejemplo de tatuaje estilo ${e.nombre}" loading="lazy"> -->
+    <figure><div class="foto-pendiente">Ejemplo de ${e.nombre} (Envato)</div><figcaption class="nota">Ejemplo del estilo. No es un trabajo de Rosario.</figcaption></figure>
+    <div><h3></h3><p class="que"></p><dl class="datos"></dl>
+    <p><a class="btn sec" href="cotizar.html?estilo=${encodeURIComponent(e.id)}">Cotizar en este estilo</a></p></div>`;
+  s.querySelector('h3').textContent = e.nombre; s.querySelector('.que').textContent = e.que;
+  const dl = s.querySelector('dl');
+  for (const [k, v] of [['Cómo envejece', e.envejece], ['Tamaño', e.tamano], ['Color', e.color], ['Precio', e.precio], ['Ideal para', e.sirve], ['Mejor evitar', e.noSirve]]) {
+    const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; dl.append(dt, dd);
+  }
+  guia.appendChild(s);
+}
+</script>
+
+</main>
+<footer><div class="envoltura">
+  <span>rosario.tattoo · Guácimo, Limón</span>
+  <span><a href="preguntas.html">Preguntas frecuentes</a> · <a href="cuidados.html">Cuidados</a> · <a href="remocion.html">Remoción</a> · <a href="murales.html">Murales</a> · <a href="tienda.html">Tienda</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></span>
+</div></footer>
+
+</body>
+</html>

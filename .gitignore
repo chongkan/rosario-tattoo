@@ -1,0 +1,6 @@
+# Documentos privados de Rosario (carta al programa, guía del fondo, cotizaciones, plan): NUNCA al repositorio
+documentos/
+# Prototipo viejo
+ficha.html
+.DS_Store
+__pycache__/

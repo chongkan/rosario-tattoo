@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murales · Art Tattoo Rosario</title>
+<meta name="description" content="Murales pintados a mano por Rosario para negocios, casas y espacios comunitarios en Limón y Guanacaste. Cotice por WhatsApp.">
+<link rel="canonical" href="https://rosario.tattoo/murales.html">
+<meta property="og:title" content="Murales · Art Tattoo Rosario">
+<meta property="og:description" content="Murales pintados a mano por Rosario para negocios, casas y espacios comunitarios en Limón y Guanacaste. Cotice por WhatsApp.">
+<meta property="og:url" content="https://rosario.tattoo/murales.html">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/sitio.css">
+<link rel="apple-touch-icon" href="media/marca/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="media/marca/logo-circular-512.png">
+<script>try{const o=(new URLSearchParams(location.search).get('origen')||'').replace(/[^a-z0-9-]/gi,'').slice(0,30);if(o)localStorage.setItem('origen',o)}catch(e){}</script>
+<style>
+  .mural-form{background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;padding:24px;max-width:680px}
+  .mural-form label{display:block;font-weight:700;margin:14px 0 6px}
+  .mural-form input,.mural-form select,.mural-form textarea{width:100%;padding:11px 12px;border:1.5px solid var(--linea);border-radius:4px;background:#fff;font:inherit}
+  .mural-form textarea{min-height:100px}
+  .mural-form .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mural-form .btn{width:100%;margin-top:18px}
+  .mural-form .m2{margin-top:8px;color:var(--gris);font-size:15px}
+</style>
+
+</head>
+<body>
+<header class="sitio-top"><div class="envoltura"><a class="marca" href="index.html"><img src="media/marca/logo-circular-512.png" alt="" width="44" height="44"><span class="marca-txt">rosario<span>.</span>tattoo</span></a><nav class="menu" aria-label="Principal"><a href="index.html">Inicio</a><a href="cotizar.html">Cotizar</a><a href="estilos.html">Estilos</a><a href="trabajos.html">Trabajos</a><a href="murales.html" aria-current=page>Murales</a><a href="tienda.html">Tienda</a><a href="gira.html">Gira</a><a href="rosario.html">Rosario</a><a href="blog/index.html">Blog</a></nav><a class="btn pri" href="cotizar.html">Cotizar</a></div></header>
+<main>
+<div class="envoltura">
+  <div class="cabeza dos">
+    <div>
+      <h1>Murales</h1>
+      <p class="entrada">Además de tatuar, Rosario pinta murales a mano: para la pared de un negocio, una casa, una escuela o un espacio de la comunidad, con el mismo estilo de su trabajo.</p>
+    </div>
+    <div class="foto-pendiente">Foto de un mural de Rosario</div>
+  </div>
+
+  <section class="bloque">
+    <h2>Cómo funciona</h2>
+    <div class="rejilla">
+      <div class="pieza"><h3>1. Cuéntele la idea</h3><p>Con las medidas de la pared y fotos del espacio.</p></div>
+      <div class="pieza"><h3>2. Boceto</h3><p>Rosario le propone un diseño y el precio.</p></div>
+      <div class="pieza"><h3>3. Aparta la fecha</h3><p>Con un adelanto. <span class="pendiente">Pendiente: monto del adelanto para murales.</span></p></div>
+      <div class="pieza"><h3>4. Pintura</h3><p>Se pinta en el lugar.</p></div>
+    </div>
+    <p class="nota" style="margin-top:12px"><span class="pendiente">Pendiente: cómo cobra Rosario los murales (por metro cuadrado, por diseño), si incluye la pintura, y en qué zonas los hace.</span></p>
+  </section>
+
+  <section class="bloque">
+    <h2>Trabajos</h2>
+    <div class="rejilla">
+      <div class="foto-pendiente">Mural de Rosario</div>
+      <div class="foto-pendiente">Mural de Rosario</div>
+      <div class="foto-pendiente">Mural de Rosario</div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2>Cotice su mural</h2>
+    <form class="mural-form" id="mural">
+      <div class="fila">
+        <div><label for="m-espacio">Para qué espacio</label>
+          <select id="m-espacio"><option>Negocio</option><option>Casa</option><option>Escuela o espacio comunitario</option><option>Otro</option></select></div>
+        <div><label for="m-donde">Interior o exterior</label>
+          <select id="m-donde"><option>Interior</option><option>Exterior</option></select></div>
+      </div>
+      <div class="fila">
+        <div><label for="m-ancho">Ancho de la pared (m)</label><input type="number" id="m-ancho" min="0" step="0.1"></div>
+        <div><label for="m-alto">Alto de la pared (m)</label><input type="number" id="m-alto" min="0" step="0.1"></div>
+      </div>
+      <p class="m2" id="m-m2"></p>
+      <label for="m-lugar">Lugar (pueblo y provincia)</label><input type="text" id="m-lugar">
+      <label for="m-idea">La idea</label><textarea id="m-idea" placeholder="Qué le gustaría que tenga el mural, colores, el estilo de su negocio…"></textarea>
+      <label for="m-fecha">¿Para cuándo?</label><input type="text" id="m-fecha">
+      <label for="m-nombre">Su nombre</label><input type="text" id="m-nombre" autocomplete="name">
+      <button class="btn pri" type="submit">Enviar por WhatsApp</button>
+      <p class="nota">Adjunte en el chat fotos de la pared.</p>
+    </form>
+  </section>
+</div>
+<script>
+  const WA = '50671719759', $ = id => document.getElementById(id);
+  const m2 = () => { const a = +$('m-ancho').value, h = +$('m-alto').value; return a && h ? (a * h).toFixed(1) : ''; };
+  ['m-ancho','m-alto'].forEach(id => $(id).addEventListener('input', () => { $('m-m2').textContent = m2() ? `Área: ${m2()} m²` : ''; }));
+  $('mural').addEventListener('submit', e => {
+    e.preventDefault();
+    const txt = ['MURAL' + ($('m-nombre').value.trim() ? ' · ' + $('m-nombre').value.trim() : ''),
+      `Espacio: ${$('m-espacio').value} (${$('m-donde').value.toLowerCase()})`,
+      `Medidas: ${$('m-ancho').value || '?'} × ${$('m-alto').value || '?'} m${m2() ? ' = ' + m2() + ' m²' : ''}`,
+      `Lugar: ${$('m-lugar').value || 'sin indicar'}`,
+      `Idea: ${$('m-idea').value || 'sin indicar'}`,
+      `Para cuándo: ${$('m-fecha').value || 'sin indicar'}`,
+      '', 'Le mando fotos de la pared en este chat.'].join('\n');
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+  });
+</script>
+
+</main>
+<footer><div class="envoltura">
+  <span>rosario.tattoo · Guácimo, Limón</span>
+  <span><a href="preguntas.html">Preguntas frecuentes</a> · <a href="cuidados.html">Cuidados</a> · <a href="remocion.html">Remoción</a> · <a href="murales.html">Murales</a> · <a href="tienda.html">Tienda</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></span>
+</div></footer>
+
+</body>
+</html>

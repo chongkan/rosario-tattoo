@@ -1,0 +1,222 @@
+<!-- titulo: Gira por Limón y Guanacaste · Art Tattoo Rosario -->
+<!-- descripcion: Próximas fechas de Rosario en los pueblos de Limón y Guanacaste, cupos disponibles, pueblos por abrir y cómo pedir que venga al suyo. -->
+<!-- menu: Gira -->
+<style>
+  .proxima{background:var(--tinta);color:#F5EEE1;border-radius:4px;padding:26px 24px;margin:0 0 8px;display:grid;gap:18px;grid-template-columns:1fr}
+  @media (min-width:820px){.proxima{grid-template-columns:1.3fr 1fr;align-items:center}}
+  .proxima .etq{font-size:13px;font-weight:700;color:#D8D0BA;margin:0 0 4px}
+  .proxima h2{color:#fff;font-size:clamp(34px,5vw,48px);margin:0 0 6px}
+  .proxima .fecha{font-size:20px;margin:0}
+  .proxima .faltan{font-family:var(--gotica);font-size:56px;line-height:1;color:#fff;text-align:center}
+  .proxima .faltan small{display:block;font-family:var(--texto);font-size:14px;color:#D8D0BA;margin-top:4px}
+  .proxima .btn{margin-top:14px}
+  .proxima.vacia{grid-template-columns:1fr}
+  .proxima .ejemplo,.tarjeta-gira .ejemplo{display:inline-block;background:#fff2b8;color:#18190E;font-size:12px;font-weight:700;padding:1px 8px;border-radius:3px;margin-left:8px;vertical-align:middle}
+  .giras{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .tarjeta-gira{background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:8px}
+  .tarjeta-gira h3{font-size:28px;margin:0}
+  .tarjeta-gira .prov{color:var(--gris);font-size:14px;margin:0}
+  .tarjeta-gira .dato{margin:0;font-size:15px}
+  .tarjeta-gira .btn{margin-top:auto;text-align:center}
+  .barra-avance{height:10px;background:var(--violeta-suave);border-radius:5px;overflow:hidden}
+  .barra-avance i{display:block;height:100%;background:var(--violeta)}
+  .cupos{font-weight:700}
+  .cupos.pocos{color:var(--rojo)}
+  code.cupon{font:700 15px var(--texto);color:var(--violeta);border:1.5px dashed var(--violeta);padding:1px 8px;border-radius:4px}
+  .pedir-pueblo{background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;padding:22px;max-width:640px}
+  .pedir-pueblo .fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pedir-pueblo input,.pedir-pueblo select{width:100%;padding:11px 12px;border:1.5px solid var(--linea);border-radius:4px;background:#fff;font:inherit}
+  .pedir-pueblo label{display:block;font-weight:700;margin:12px 0 6px}
+  .pedir-pueblo .btn{margin-top:16px}
+  .vacio{color:var(--gris)}
+  .aprobado{margin:6px 0 0;font-size:14px}
+  .proxima .aprobado a{color:#D8D0BA}
+  ol.pasos-gira{max-width:70ch;padding-left:22px}
+  ol.pasos-gira li{margin-bottom:8px}
+  .anticipacion{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:14px}
+  .anticipacion .pieza{border-left:4px solid var(--rojo)}
+  .anticipacion h3{font-size:24px}
+  .pedir-pueblo .fila+.fila{margin-top:2px}
+</style>
+<div class="envoltura">
+  <div class="cabeza">
+    <h1>Gira por Limón y Guanacaste</h1>
+    <p class="entrada">Rosario no sale de gira con fechas fijas: va a donde la gente la pide. Anótese para su pueblo y diga cuándo le gustaría su sesión. Cuando un pueblo junta suficientes personas, Rosario anuncia la gira en sus redes y les avisa primero a quienes se anotaron.</p>
+  </div>
+
+  <section id="proxima"></section>
+
+  <section class="bloque">
+    <h2>Cómo se arma una gira</h2>
+    <ol class="pasos-gira">
+      <li><b>Se anota</b> para su pueblo, diciendo cuándo le gustaría la sesión y qué tipo de tatuaje quiere. Es gratis.</li>
+      <li><b>Rosario mira la demanda.</b> Todo depende de cuánta gente pide cada lugar y para cuándo.</li>
+      <li><b>Cuando un pueblo se llena, anuncia la gira</b> en sus redes y les escribe primero a quienes se anotaron, antes de abrirla al público.</li>
+      <li><b>Cotiza para esa gira.</b> Rosario revisa su idea y, si la aprueba, le confirma la hora. <b>Recién entonces</b> la aparta con el adelanto de siempre, con la anticipación que necesita su tatuaje.</li>
+    </ol>
+    <div class="anticipacion">
+      <div class="pieza"><h3>Tatuajes simples</h3><p>Se apartan con <b>al menos 4 semanas</b> de anticipación.</p></div>
+      <div class="pieza"><h3>Grandes, detallados o personalizados</h3><p>El proceso toma <b>meses</b>: consulta, diseño, y en los proyectos grandes, varias sesiones. Anótese con tiempo. Vea <a href="{pre}proyectos-grandes.html">proyectos grandes</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2>Giras anunciadas</h2>
+    <div class="giras" id="confirmadas"></div>
+  </section>
+
+  <section class="bloque">
+    <h2>Pueblos que se están llenando</h2>
+    <p id="porAbrirIntro" style="max-width:62ch"></p>
+    <div class="giras" id="porAbrir"></div>
+  </section>
+
+  <section class="bloque" id="anotarse">
+    <h2>Anótese para su pueblo</h2>
+    <p style="max-width:62ch">Si su pueblo no aparece arriba, escríbalo igual: cuando varias personas piden el mismo lugar, ese pueblo se abre.</p>
+    <form class="pedir-pueblo" id="registro">
+      <div class="fila">
+        <div><label for="rg-pueblo">Pueblo</label><input id="rg-pueblo" type="text" required list="pueblos" placeholder="Por ejemplo: Cariari"><datalist id="pueblos"></datalist></div>
+        <div><label for="rg-prov">Provincia</label><select id="rg-prov"><option>Limón</option><option>Guanacaste</option><option>Otra</option></select></div>
+      </div>
+      <div class="fila">
+        <div><label for="rg-cuando">¿Cuándo le gustaría la sesión?</label><select id="rg-cuando"></select></div>
+        <div><label for="rg-tipo">¿Qué tipo de tatuaje?</label>
+          <select id="rg-tipo"><option value="simple">Pequeño o simple</option><option value="mediano">Mediano</option><option value="grande">Grande, detallado o personalizado</option><option value="nose">Todavía no sé</option></select></div>
+      </div>
+      <p class="nota" id="rg-aviso"></p>
+      <label for="rg-nombre">Su nombre</label><input id="rg-nombre" type="text" autocomplete="given-name">
+      <button class="btn pri" type="submit">Anotarme por WhatsApp</button>
+      <p class="nota">Anotarse es gratis y no lo compromete. Para enterarse de las giras, siga a Rosario en <a href="https://www.facebook.com/profile.php?id=61581623186836" target="_blank" rel="noopener">Facebook</a>.</p>
+    </form>
+  </section>
+
+  <section class="bloque prosa">
+    <h2>Cupones de gira</h2>
+    <ul>
+      <li>El precio es el mismo en todos lados. El cupón de cada gira es un descuento sobre ese precio, y vence al terminar la visita.</li>
+      <li>Ningún tatuaje baja del mínimo de ₡30.000.</li>
+      <li>El botón «Cotizar para esta gira» ya lleva el cupón aplicado.</li>
+    </ul>
+    <p>Condiciones completas en los <a href="{pre}terminos.html">términos</a>.</p>
+  </section>
+</div>
+
+<script>
+/* =====================================================================
+   DATOS DE LA GIRA — Rosario o Eduardo editan solo esta parte.
+   estado: 'confirmada' (gira ya anunciada, con fecha) | 'abierta' (juntando personas anotadas)
+   Fechas en formato AAAA-MM-DD. Las que tienen ejemplo:true se muestran
+   con la etiqueta «Ejemplo»: bórrelas cuando haya fechas reales.
+   ===================================================================== */
+const PRE_RESERVAS_ACTIVAS = false;   // true cuando Rosario decida cobrar la pre-reserva de ₡10.000
+const ANTICIPACION_DIAS = 28;         // las citas de una gira se apartan con al menos 4 semanas
+const WA = '50671719759';
+const GIRA = [
+  { pueblo:'Guápiles', provincia:'Limón', estado:'confirmada', desde:'2027-01-16', hasta:'2027-01-17',
+    lugar:'Estudio anfitrión en el centro (dirección al confirmar)', cupos:6, libres:2, cupon:'PUEBLO30', ejemplo:true },
+  { pueblo:'Liberia', provincia:'Guanacaste', estado:'confirmada', desde:'2027-02-06', hasta:'2027-02-08',
+    lugar:'Dirección al confirmar la cita', cupos:10, libres:7, cupon:'PUEBLO30', ejemplo:true },
+  { pueblo:'Siquirres', provincia:'Limón', estado:'abierta', meta:8, apartadas:5, cierra:'2027-03-31', cupon:'PUEBLO30', ejemplo:true },
+  { pueblo:'Nicoya', provincia:'Guanacaste', estado:'abierta', meta:8, apartadas:2, cierra:'2027-04-30', cupon:'PUEBLO30', ejemplo:true },
+];
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+const dia = s => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d); };
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
+const fechaTxt = (a, b) => { const x = dia(a), y = b ? dia(b) : null;
+  if (!y || a === b) return `${x.getDate()} de ${MESES[x.getMonth()]}`;
+  return x.getMonth() === y.getMonth() ? `${x.getDate()} al ${y.getDate()} de ${MESES[x.getMonth()]}` : `${x.getDate()} de ${MESES[x.getMonth()]} al ${y.getDate()} de ${MESES[y.getMonth()]}`; };
+const cierreReserva = g => { const d = dia(g.desde); d.setDate(d.getDate() - ANTICIPACION_DIAS); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const abiertaReserva = g => g.libres > 0 && dia(cierreReserva(g)) >= hoy;
+const lugarCot = p => p.provincia === 'Guanacaste' ? 'guanacaste' : 'limon';
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const linkCotizar = g => `{pre}cotizar.html?lugar=${lugarCot(g)}&origen=gira-${slug(g.pueblo)}` + (g.cupon ? `&cupon=${g.cupon}` : '');
+const linkConfirmar = g => `https://wa.me/${WA}?text=${encodeURIComponent(`CONFIRMAR HORA\nGira: ${g.pueblo}, ${fechaTxt(g.desde, g.hasta)}\nRosario ya aprobó mi tatuaje. Quiero confirmar mi hora y le mando el comprobante del adelanto.`)}`;
+const waLink = txt => `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
+const ejemplo = g => g.ejemplo ? '<span class="ejemplo">Ejemplo</span>' : '';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const confirmadas = GIRA.filter(g => g.estado === 'confirmada' && dia(g.hasta || g.desde) >= hoy).sort((a, b) => dia(a.desde) - dia(b.desde));
+const abiertas = GIRA.filter(g => g.estado === 'abierta' && dia(g.cierra) >= hoy).sort((a, b) => b.apartadas / b.meta - a.apartadas / a.meta);
+
+// Próxima gira
+const px = confirmadas[0];
+if (px) {
+  const dias = Math.round((dia(px.desde) - hoy) / 864e5);
+  $('proxima').className = 'proxima';
+  $('proxima').innerHTML = `<div>
+      <p class="etq">Próxima gira${ejemplo(px)}</p>
+      <h2>${esc(px.pueblo)}</h2>
+      <p class="fecha">${fechaTxt(px.desde, px.hasta)} · ${esc(px.provincia)}</p>
+      <p class="fecha" style="font-size:16px;color:#D8D0BA">${abiertaReserva(px) ? `Quedan ${px.libres} de ${px.cupos} cupos · reservas hasta el ${fechaTxt(cierreReserva(px))}` : px.libres > 0 ? 'Reservas cerradas: se apartan con 4 semanas de anticipación' : 'Cupos llenos'}</p>
+      <a class="btn pri" href="${abiertaReserva(px) ? linkCotizar(px) : waLink(`LISTA DE ESPERA\nGira: ${px.pueblo}, ${fechaTxt(px.desde, px.hasta)}`)}">${abiertaReserva(px) ? 'Cotizar para esta gira' : 'Anotarme en lista de espera'}</a>
+      <p class="aprobado"><a href="${linkConfirmar(px)}" target="_blank" rel="noopener">Rosario ya aprobó mi tatuaje: confirmar mi hora</a></p>
+    </div>
+    <div class="faltan">${dias === 0 ? 'Hoy' : dias === 1 ? 'Mañana' : dias}<small>${dias > 1 ? 'días para la gira' : ''}</small></div>`;
+} else {
+  $('proxima').className = 'proxima vacia';
+  $('proxima').innerHTML = `<div><p class="etq">Próxima gira</p><h2>Todavía sin anunciar</h2>
+    <p class="fecha">Las giras se anuncian cuando un pueblo junta suficientes personas. Anótese en el suyo y le avisamos primero.</p>
+    <a class="btn pri" href="#anotarse">Anotarme para mi pueblo</a></div>`;
+}
+
+// Fechas confirmadas
+$('confirmadas').innerHTML = confirmadas.length ? confirmadas.map(g => `
+  <article class="tarjeta-gira">
+    <h3>${esc(g.pueblo)}${ejemplo(g)}</h3>
+    <p class="prov">${esc(g.provincia)}</p>
+    <p class="dato"><b>${fechaTxt(g.desde, g.hasta)}</b></p>
+    <p class="dato">${esc(g.lugar)}</p>
+    <p class="dato cupos ${g.libres <= 2 ? 'pocos' : ''}">${g.libres > 0 ? `Quedan ${g.libres} de ${g.cupos} cupos` : 'Cupos llenos'}</p>
+    <p class="dato">${abiertaReserva(g) ? `Reservas hasta el ${fechaTxt(cierreReserva(g))}` : 'Reservas cerradas para tatuajes nuevos'}</p>
+    ${g.cupon ? `<p class="dato">Cupón de la visita: <code class="cupon">${esc(g.cupon)}</code></p>` : ''}
+    <a class="btn ${abiertaReserva(g) ? 'pri' : 'sec'}" href="${abiertaReserva(g) ? linkCotizar(g) : waLink(`LISTA DE ESPERA\nGira: ${g.pueblo}, ${fechaTxt(g.desde, g.hasta)}`)}">${abiertaReserva(g) ? 'Cotizar para esta gira' : 'Anotarme en lista de espera'}</a>
+    <p class="aprobado"><a href="${linkConfirmar(g)}" target="_blank" rel="noopener">Rosario ya aprobó mi tatuaje: confirmar mi hora</a></p>
+  </article>`).join('') : '<p class="vacio">No hay giras anunciadas en este momento. Anótese para su pueblo abajo.</p>';
+
+// Pueblos por abrir
+$('porAbrirIntro').textContent = PRE_RESERVAS_ACTIVAS
+  ? 'Cuando un pueblo llega a la meta de citas, Rosario fija la fecha. Aparte su lugar con una pre-reserva de ₡10.000, que se rebaja de su tatuaje; si la visita no se hace antes de la fecha límite, se le devuelve.'
+  : 'Así va la demanda en cada pueblo. Cuando uno se llena, Rosario anuncia la gira. Anotarse es gratis.';
+$('porAbrir').innerHTML = abiertas.length ? abiertas.map(g => {
+  const pct = Math.min(100, Math.round(g.apartadas / g.meta * 100)), faltan = Math.max(0, g.meta - g.apartadas);
+  const txt = PRE_RESERVAS_ACTIVAS ? `PRE-RESERVA\nPueblo: ${g.pueblo}, ${g.provincia}\nQuiero apartar mi lugar con ₡10.000. Le mando el comprobante de SINPE.`
+                                    : `LISTA DE ESPERA\nPueblo: ${g.pueblo}, ${g.provincia}\nQuiero que me avisen cuando haya fecha.`;
+  return `<article class="tarjeta-gira">
+    <h3>${esc(g.pueblo)}${ejemplo(g)}</h3>
+    <p class="prov">${esc(g.provincia)}</p>
+    <div class="barra-avance" role="img" aria-label="${g.apartadas} de ${g.meta}"><i style="width:${pct}%"></i></div>
+    <p class="dato"><b>${g.apartadas} de ${g.meta}</b> ${PRE_RESERVAS_ACTIVAS ? 'citas apartadas' : 'personas anotadas'} · ${faltan ? `faltan ${faltan}` : '¡meta cumplida!'}</p>
+    <p class="dato">Se decide antes del ${fechaTxt(g.cierra)}</p>
+    ${PRE_RESERVAS_ACTIVAS ? `<a class="btn pri" href="${waLink(txt)}" target="_blank" rel="noopener">Pre-reservar con ₡10.000</a>`
+                           : `<a class="btn pri" href="#anotarse" data-pueblo="${esc(g.pueblo)}" data-prov="${esc(g.provincia)}">Anotarme para ${esc(g.pueblo)}</a>`}
+  </article>`; }).join('') : '<p class="vacio">Todavía no hay pueblos con personas anotadas. Sea el primero en el suyo, abajo.</p>';
+
+// Registro para un pueblo
+{ const sel = $('rg-cuando'), d = new Date(hoy); d.setDate(1);
+  sel.add(new Option('Cuando venga Rosario, sin apuro', 'cuando venga'));
+  for (let k = 1; k <= 12; k++) { const m = new Date(d.getFullYear(), d.getMonth() + k, 1);
+    sel.add(new Option(`${MESES[m.getMonth()][0].toUpperCase() + MESES[m.getMonth()].slice(1)} ${m.getFullYear()}`, `${MESES[m.getMonth()]} ${m.getFullYear()}`)); } }
+$('pueblos').innerHTML = GIRA.map(g => `<option value="${esc(g.pueblo)}">`).join('');
+function avisoTipo() {
+  const t = $('rg-tipo').value;
+  $('rg-aviso').textContent = t === 'grande' ? 'Para un tatuaje grande, detallado o personalizado, el proceso toma meses: consulta, diseño y varias sesiones. Elija un mes con tiempo.'
+    : t === 'nose' ? 'Rosario le ayuda a definirlo. Si resulta ser un proyecto grande, necesita más tiempo de preparación.'
+    : 'Los tatuajes simples se apartan con al menos 4 semanas de anticipación.';
+}
+$('rg-tipo').addEventListener('change', avisoTipo); avisoTipo();
+document.querySelectorAll('[data-pueblo]').forEach(a => a.addEventListener('click', () => {
+  $('rg-pueblo').value = a.dataset.pueblo; $('rg-prov').value = a.dataset.prov; setTimeout(() => $('rg-cuando').focus(), 300);
+}));
+$('registro').addEventListener('submit', e => {
+  e.preventDefault();
+  const tipo = $('rg-tipo').options[$('rg-tipo').selectedIndex].text;
+  const txt = [`REGISTRO GIRA${$('rg-nombre').value.trim() ? ' · ' + $('rg-nombre').value.trim() : ''}`,
+    `Pueblo: ${$('rg-pueblo').value.trim()}, ${$('rg-prov').value}`,
+    `Cuándo: ${$('rg-cuando').value}`, `Tatuaje: ${tipo}`, '', 'Quiero que me avisen cuando Rosario anuncie la gira.'].join('\n');
+  window.open(waLink(txt), '_blank', 'noopener');
+});
+</script>

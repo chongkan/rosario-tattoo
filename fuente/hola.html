@@ -1,0 +1,45 @@
+<!-- titulo: Hola, soy Rosario · Art Tattoo Rosario -->
+<!-- descripcion: Tatuajes en Guácimo y de gira por Limón y Guanacaste. Cotice su tatuaje gratis en dos minutos. -->
+<!-- sin_menu: si -->
+<!-- robots: noindex -->
+<style>
+  .hola{max-width:560px;margin:0 auto;padding:28px 20px 56px;text-align:center}
+  .hola .retrato{width:132px;height:132px;border-radius:50%;margin:0 auto 14px;overflow:hidden}
+  .hola .retrato .foto-pendiente{aspect-ratio:1;border-radius:50%;font-size:12px;padding:10px}
+  .hola h1{font-size:44px}
+  .hola .entrada{margin:10px auto 22px;font-size:18px}
+  .hola .trabajos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 22px}
+  .hola .trabajos .foto-pendiente{aspect-ratio:1;font-size:11px;padding:6px}
+  .hola .btn.grande{display:block;width:100%;padding:18px;font-size:19px}
+  .hola .cupon-aviso{margin:10px 0 0;font-size:15px;color:var(--verde);font-weight:700}
+  .hola .otros{display:flex;gap:10px;margin-top:12px}
+  .hola .otros .btn{flex:1}
+  .hola .mas{margin-top:26px;font-size:15px}
+</style>
+<div class="hola">
+  <div class="retrato"><div class="foto-pendiente">Foto de Rosario</div></div>
+  <h1>Hola, soy Rosario</h1>
+  <p class="entrada">Tatúo en mi estudio en Guácimo y en los principales pueblos de Limón y Guanacaste.</p>
+
+  <!-- Seis trabajos de Rosario, uno por estilo: <img src="{pre}media/trabajos/archivo.webp" alt="…" loading="lazy"> -->
+  <div class="trabajos">
+    <div class="foto-pendiente">Fine line</div><div class="foto-pendiente">Tradicional</div><div class="foto-pendiente">Letras</div>
+    <div class="foto-pendiente">Blackwork</div><div class="foto-pendiente">Realismo</div><div class="foto-pendiente">Color</div>
+  </div>
+
+  <a class="btn pri grande" href="{pre}cotizar.html" data-pasar>Cotice su tatuaje gratis</a>
+  <p class="cupon-aviso" id="cuponAviso" hidden></p>
+  <div class="otros">
+    <a class="btn sec" href="https://wa.me/50671719759" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn sec" href="https://www.facebook.com/profile.php?id=61581623186836" id="ig" target="_blank" rel="noopener">Facebook</a>
+  </div>
+  <p class="mas"><a href="{pre}index.html">Ver la página completa</a></p>
+</div>
+<script>
+  // Pasa el cupón y el origen del QR al cotizador, para que el cliente no tenga que escribir nada.
+  const q = new URLSearchParams(location.search);
+  if (!q.get('origen')) q.set('origen', 'hola');
+  document.querySelectorAll('[data-pasar]').forEach(a => a.href = a.getAttribute('href') + '?' + q.toString());
+  const c = (q.get('cupon') || '').replace(/[^a-z0-9]/gi, '');
+  if (c) { const el = document.getElementById('cuponAviso'); el.hidden = false; el.textContent = `Su cupón ${c.toUpperCase()} ya va aplicado.`; }
+</script>
