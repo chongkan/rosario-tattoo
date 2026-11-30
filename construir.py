@@ -73,7 +73,7 @@ PLANTILLA = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{pre}css/sitio.css">
+<link rel="stylesheet" href="{pre}css/sitio.css?v={version_css}">
 <link rel="apple-touch-icon" href="{pre}media/marca/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="{pre}media/marca/logo-circular-512.png">
 <script>try{{const o=(new URLSearchParams(location.search).get('origen')||'').replace(/[^a-z0-9-]/gi,'').slice(0,30);if(o)localStorage.setItem('origen',o)}}catch(e){{}}</script>
@@ -108,6 +108,10 @@ def meta(texto, clave):
     m = re.search(rf"<!--\s*{clave}:\s*(.*?)\s*-->", texto)
     return m.group(1) if m else None
 
+# Cambia cada vez que cambia el CSS: así el navegador no se queda con la versión vieja guardada.
+import hashlib
+VERSION_CSS = hashlib.sha1((SITIO / "css" / "sitio.css").read_bytes()).hexdigest()[:8]
+
 def construir():
     rutas = []
     for f in sorted(FUENTE.glob("*.html")):
@@ -139,7 +143,7 @@ def construir():
                        + json.dumps(limpio(NEGOCIO), ensure_ascii=False) + "</script>")
         canonica = DOMINIO + "/" + ("" if ruta == "index.html" else ruta)
         salida = PLANTILLA.format(titulo=html.escape(titulo), descripcion=html.escape(desc),
-                                  canonica=canonica, pre=pre, dominio=DOMINIO, tipo_og="article" if ruta.startswith("blog/") and ruta != "blog/index.html" else "website", cuerpo=cuerpo, esquema=esquema,
+                                  canonica=canonica, pre=pre, version_css=VERSION_CSS, dominio=DOMINIO, tipo_og="article" if ruta.startswith("blog/") and ruta != "blog/index.html" else "website", cuerpo=cuerpo, esquema=esquema,
                                   encabezado=encabezado, estilos=estilos, apoyo=franja_sbd(pre),
                                   robots='\n<meta name="robots" content="noindex">' if noindex else "")
         destino = SITIO / ruta
