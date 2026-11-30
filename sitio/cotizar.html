@@ -108,20 +108,15 @@
   .medida .num{font-family:var(--gotica);font-size:60px;line-height:1}
   .medida .cat{color:var(--gris)}
   input[type=range]{width:100%;accent-color:var(--violeta);margin:10px 0}
-  .tam-vistas{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}
+  .tam-vistas{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center;margin-top:8px}
+  .tam-info p{margin:0 0 8px}
   .tam-vistas>div{min-width:0}
-  @media (max-width:620px){.tam-vistas{grid-template-columns:1fr}.mini{width:100%;max-width:220px;justify-self:center}}
+  @media (max-width:620px){.tam-vistas{grid-template-columns:1fr}.mini{width:100%;max-width:240px;justify-self:center}}
   .mini{margin:0;background:var(--violeta-suave);border:1.5px solid var(--violeta);border-radius:6px;padding:10px 10px 8px}
   svg.mini-cuerpo{width:100%;pointer-events:none}
   .mini-cuerpo .mini-diseno{fill:rgba(150,51,55,.28);stroke:var(--rojo);stroke-width:1.6;stroke-dasharray:4 3}
   .mini figcaption{font-size:13px;line-height:1.35;text-align:center;margin-top:6px}
   .mini figcaption b{display:block;font-size:15px}
-  .regla{position:relative;margin-top:0;background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;
-    overflow:auto;max-height:340px;padding:16px}
-  .regla .lienzo{position:relative}
-  .regla .diseno{border:2px dashed var(--violeta);background:repeating-linear-gradient(45deg,transparent 0 6px,var(--violeta-suave) 6px 8px)}
-  .regla .tarjeta{position:absolute;left:0;top:0;width:8.56cm;height:5.4cm;border:1.5px solid var(--tinta);border-radius:3mm;
-    font-size:12px;padding:6px 8px;color:var(--tinta);background:rgba(255,255,255,.6)}
   .nota{font-size:14px;color:var(--gris);margin:8px 0 0}
   .escenario{position:relative;margin-top:14px;border-radius:4px;overflow:hidden;background:#ddd;display:none;touch-action:none}
   .escenario img.fondo{width:100%;display:block;user-select:none;-webkit-user-drag:none}
@@ -263,9 +258,9 @@
         <svg class="cuerpo mini-cuerpo" viewBox="0 0 200 400" id="miniCuerpo" aria-hidden="true"></svg>
         <figcaption id="miniTxt"></figcaption>
       </figure>
-      <div>
-        <div class="regla"><div class="lienzo" id="lienzo"><div class="diseno" id="diseno"></div><div class="tarjeta">Tarjeta bancaria</div></div></div>
-        <p class="nota">En la figura, el diseño sobre la zona que eligió. En el recuadro rayado, a tamaño real junto a una tarjeta bancaria. En pantalla las medidas son aproximadas.</p>
+      <div class="tam-info">
+        <p>El cuadro rojo es su diseño sobre la zona que eligió. Mueva la barra y verá cómo crece.</p>
+        <p class="nota">Para medirlo en la vida real, tome una regla y marque el lado más largo sobre su piel. La figura es aproximada.</p>
       </div>
     </div>
     <label class="campo">Véalo sobre su piel (opcional)</label>
@@ -821,8 +816,6 @@ function pintar() {
   $('cmNum').textContent = `${S.cm} cm`;
   dibujarMini();
   $('cmCat').textContent = q.nombre;
-  $('diseno').style.width = $('diseno').style.height = S.cm + 'cm';
-  $('lienzo').style.minWidth = $('lienzo').style.minHeight = `max(${S.cm}cm, 8.56cm)`;
 
   const final = rango(q.fLo, q.fHi) + (q.consultar ? ' o más' : '');
   $('est').innerHTML = S.paso >= 4 || S.tocoTamano
