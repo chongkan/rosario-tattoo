@@ -42,7 +42,7 @@
     .layout svg.cuerpo{width:280px}
     .layout .zona-txt{margin-top:64px}
     .refs{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
-    .ref img{height:150px}
+    .ref img,.ref .sin-vista{height:150px}
   }
   .progreso{display:flex;gap:4px;margin:18px 0 6px}
   .progreso i{flex:1;height:0;border-top:2px dashed var(--linea)}
@@ -71,6 +71,9 @@
   .refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:14px}
   .ref{position:relative;background:var(--hoja);border:1.5px solid var(--linea);border-radius:4px;overflow:hidden}
   .ref img{width:100%;height:120px;object-fit:cover;display:block}
+  .ref .sin-vista{height:120px;padding:10px 40px 10px 10px;display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.3;overflow:hidden}
+  .ref .sin-vista span{color:var(--gris);word-break:break-all;font-size:12px}
+  .ref .sin-vista small{font-size:12px}
   .ref select{width:100%;border:0;border-top:1.5px solid var(--linea);padding:8px;font-size:14px;background:var(--hoja)}
   .ref .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;
     background:rgba(29,27,36,.8);color:#fff;cursor:pointer;font-size:18px;line-height:30px;padding:0}
@@ -554,14 +557,23 @@ dibujarCuerpo();
 
 /* ---------- referencias ---------- */
 $('refs').onchange = e => {
-  for (const f of [...e.target.files].slice(0, 5 - S.refs.length)) S.refs.push({ url: URL.createObjectURL(f), uso: 'el estilo' });
+  for (const f of [...e.target.files].slice(0, 5 - S.refs.length)) S.refs.push({ url: URL.createObjectURL(f), uso: 'el estilo', nombre: f.name, ok: true });
   e.target.value = ''; dibujarRefs(); actualizarSobre(); pintar();
 };
 function dibujarRefs() {
   const cont = $('listaRefs'); cont.innerHTML = '';
   S.refs.forEach((r, i) => {
     const d = document.createElement('div'); d.className = 'ref';
-    const img = document.createElement('img'); img.src = r.url; img.alt = `Referencia ${i + 1}`;
+    const img = document.createElement('img'); img.alt = `Referencia ${i + 1}`;
+    // Fotos en HEIC (iPhone) u otros formatos que el navegador no sabe mostrar: se deja un aviso en lugar de una imagen rota.
+    img.onerror = () => {
+      r.ok = false;
+      const f = document.createElement('div'); f.className = 'sin-vista';
+      f.innerHTML = '<b>Foto agregada</b><span></span><small>No se puede ver aquí. Mándela igual por WhatsApp.</small>';
+      f.querySelector('span').textContent = r.nombre || '';
+      img.replaceWith(f); actualizarSobre();
+    };
+    img.src = r.url;
     const sel = document.createElement('select'); sel.setAttribute('aria-label', `Qué le gusta de la referencia ${i + 1}`);
     for (const o of ['el estilo','la composición','solo un elemento','copiarlo tal cual']) sel.add(new Option(`Me gusta: ${o}`, o, false, o === r.uso));
     sel.onchange = () => { r.uso = sel.value; pintar(); };
@@ -580,12 +592,13 @@ $('piel').onchange = e => {
   $('escenario').style.display = 'block'; pos = { x: 0, y: 0 }; actualizarSobre();
 };
 function actualizarSobre() {
-  const hay = S.refs.length > 0 && hayPiel;
+  const primera = S.refs.find(r => r.ok !== false);
+  const hay = !!primera && hayPiel;
   $('sobreImg').hidden = !hay; $('escalaCtl').hidden = !hay;
   $('pielNota').textContent = S.refs.length
     ? 'Ponemos su primera foto de referencia encima. Arrástrela para moverla.'
     : 'Agregue una foto de referencia en el paso 1 para verla encima de su piel.';
-  if (hay) { $('sobreImg').src = S.refs[0].url; moverSobre(); }
+  if (hay) { $('sobreImg').src = primera.url; moverSobre(); }
 }
 function moverSobre() {
   const o = $('sobreImg');
