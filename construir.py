@@ -40,7 +40,7 @@ LOGOS_SBD = [("sbd.png", "Sistema de Banca para el Desarrollo"), ("programa-semi
 # no se publica una dirección o un teléfono inventados.
 NEGOCIO = {
     "@context": "https://schema.org", "@type": "TattooParlor",
-    "name": "rosario.tattoo", "url": DOMINIO + "/",
+    "name": "Rosario Art Tattoo", "url": DOMINIO + "/",
     "address": {"@type": "PostalAddress", "addressLocality": "Guácimo",
                 "addressRegion": "Limón", "addressCountry": "CR", "streetAddress": None},
     "telephone": None,
