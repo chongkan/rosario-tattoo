@@ -98,6 +98,9 @@
   .zona-lista{display:flex;flex-wrap:wrap;gap:6px}
   .zona-lista .op{padding:6px 11px;font-size:15px}
   .zona-sug{margin:14px 0 0}
+  .plazo-info{margin-top:12px;padding:12px 14px;border-left:3px solid var(--violeta);background:var(--hoja);font-size:15px}
+  .plazo-info p{margin:0 0 6px}.plazo-info p:last-child{margin:0}
+  .opcional{font-weight:400;color:var(--gris)}
   .recargo{display:inline-block;margin-top:6px;font-size:14px;color:var(--violeta);border:1.5px solid var(--violeta);border-radius:4px;padding:1px 8px}
 
   /* tamaño */
@@ -277,6 +280,7 @@
 
   <section class="paso" data-paso="5">
     <h2>Tinta, lugar y fecha</h2>
+    <p class="ayuda">Tres datos más para afinar el precio y saber cómo organizarlo. Nada de esto le compromete: cotizar es gratis y no aparta ninguna fecha.</p>
     <label class="campo">Tinta</label>
     <div class="opciones" id="color"></div>
     <label class="campo">¿Es para tapar un tatuaje viejo?</label>
@@ -285,9 +289,11 @@
     <div class="opciones" id="lugar"></div>
     <p class="nota" id="lugarNota" hidden>Las visitas a cada pueblo se hacen cuando se completa la meta de citas. Vea las fechas y el cupón de cada pueblo en <a href="gira.html">Gira</a>.</p>
     <p class="nota" id="coverNota" hidden>Suba una foto del tatuaje viejo en el paso 1. Si es muy oscuro, a veces conviene <a href="remocion.html">aclararlo con láser</a> antes de taparlo.</p>
-    <label class="campo" for="cuando">¿Cuándo le gustaría hacérselo?</label>
-    <input type="text" id="cuando" placeholder="Por ejemplo: en marzo, un sábado">
-    <p class="nota">Los tatuajes simples se apartan con al menos 4 semanas de anticipación. Los grandes, detallados o personalizados toman meses entre diseño y sesiones.</p>
+    <label class="campo">¿Cuándo le gustaría hacérselo?</label>
+    <div class="opciones" id="plazo"></div>
+    <div class="plazo-info" id="plazoInfo"></div>
+    <label class="campo" for="cuando">¿Algún día o fecha que le sirva más? <span class="opcional">(opcional)</span></label>
+    <input type="text" id="cuando" placeholder="Por ejemplo: un sábado, o antes de mi cumpleaños en marzo">
   </section>
 
   <section class="paso" data-paso="6">
@@ -406,10 +412,10 @@ const FIGURAS = {
 };
 
 const S = { paso:1, idea:'', refs:[], estilos:new Set(), detalle:'simple', vista:'frente', zona:null,
-            cm:8, tocoTamano:false, color:'negro', cover:false, cuando:'', cupon:null, nombre:'',
+            cm:8, tocoTamano:false, color:'negro', cover:false, cuando:'', plazo:null, cupon:null, nombre:'',
             g:{ motivo:null, temas:new Set(), detalle:'', sensa:null, vis:null, primero:null, usada:false }, ejemplos:new Set(), lugar:'estudio', permiso:false, origen:'' };
 const TOTAL = 6;
-const NOMBRES_PASO = ['Idea','Estilo','Zona','Tamaño','Tinta','Cotización'];
+const NOMBRES_PASO = ['Idea','Estilo','Zona','Tamaño','Tinta y fecha','Cotización'];
 const $ = id => document.getElementById(id);
 const r5 = n => Math.round(n / CONFIG.redondeo) * CONFIG.redondeo;   // redondeo configurable
 const dinero = n => CONFIG.moneda + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');   // ₡30.000
@@ -688,6 +694,20 @@ $('escala').oninput = moverSobre;
 /* ---------- campos ---------- */
 $('idea').oninput = e => { S.idea = e.target.value; pintar(); };
 $('cuando').oninput = e => { S.cuando = e.target.value; pintar(); };
+const PLAZOS = [['pronto','En 1 o 2 meses'],['6m','En los próximos 6 meses'],['12m','En el próximo año'],['cotizando','Todavía no sé: solo estoy cotizando']];
+opciones($('plazo'), PLAZOS, v => S.plazo === v, v => { S.plazo = S.plazo === v ? null : v; });
+function pintarPlazo(q) {
+  const largo = q.sesiones >= 2 || q.consultar;
+  const p = [];
+  p.push(largo
+    ? `<b>Cuánto toma:</b> un tatuaje de este tamaño se hace en ${q.sesiones >= 2 ? q.sesiones + ' sesiones' : 'varias sesiones'}, con unas semanas entre una y otra para que la piel sane. Contando el diseño, son <b>varios meses</b> de principio a fin.`
+    : `<b>Cuánto toma:</b> un tatuaje de este tamaño se hace en una sola sesión. Se aparta con <b>al menos 4 semanas</b> de anticipación, para preparar el diseño.`);
+  if (S.plazo === 'pronto' && largo) p.push('Para empezar en 1 o 2 meses conviene reservar la consulta ya, para dejar listo el diseño y el plan de sesiones.');
+  else if (S.plazo === 'pronto') p.push('Bien a tiempo: mande su cotización y Rosario le dice qué fechas tiene.');
+  else if (S.plazo === '6m' || S.plazo === '12m') p.push('Hay tiempo de sobra. Mande su cotización igual: Rosario la guarda y le escribe cuando se acerque la fecha. Si es en una gira, anótese en su pueblo para recibir el aviso.');
+  else if (S.plazo === 'cotizando') p.push('Perfecto. Puede mandarse la cotización por WhatsApp para tenerla guardada, sin ningún compromiso.');
+  $('plazoInfo').innerHTML = p.map(x => `<p>${x}</p>`).join('');
+}
 $('nombre').oninput = e => { S.nombre = e.target.value; pintar(); };
 $('cm').oninput = e => { S.cm = +e.target.value; S.tocoTamano = true; pintar(); };
 
@@ -721,7 +741,8 @@ function datosFicha(q) {
   d.push(['Tamaño', `${S.cm} cm`]);
   d.push(['Tinta', (S.color === 'color' ? 'A color' : 'Negro y gris') + (S.cover ? ', tapar tatuaje viejo' : '')]);
   if (S.refs.length) d.push(['Referencias', S.refs.map((r, i) => `${i + 1}: ${r.uso}`).join(' · ')]);
-  if (S.cuando.trim()) d.push(['Fecha', S.cuando.trim()]);
+  if (S.plazo) d.push(['Cuándo', PLAZOS.find(x => x[0] === S.plazo)[1]]);
+  if (S.cuando.trim()) d.push(['Fecha preferida', S.cuando.trim()]);
   if (S.paso >= 4 || S.tocoTamano) d.push(['Estimado', rango(q.lo, q.hi) + (q.sesiones ? ` (${q.sesiones} sesión${q.sesiones > 1 ? 'es' : ''})` : '') + (q.consultar ? ', pieza grande por confirmar' : '')]);
   d.push(['Lugar', LUGARES.find(l => l[0] === S.lugar)[1]]);
   d.push(['Fotos para redes', S.permiso ? 'Sí, sin la cara' : 'No']);
@@ -796,6 +817,7 @@ function pintar() {
   $('zonaSug').hidden = !sug.length; $('zonaSug').textContent = sug.join(' ');
   if (typeof pintarConsulta === 'function') pintarConsulta();
   const q = cotizar();
+  pintarPlazo(q);
   $('cmNum').textContent = `${S.cm} cm`;
   dibujarMini();
   $('cmCat').textContent = q.nombre;
