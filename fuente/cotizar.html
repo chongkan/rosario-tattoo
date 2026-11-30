@@ -16,9 +16,8 @@
     aside.lateral{display:block;position:sticky;top:24px;margin-top:18px}
     aside.lateral .precio{font-size:56px}
     .barra .est{visibility:hidden}
-    .layout .figura{grid-template-columns:280px 1fr;gap:32px}
-    .layout svg.cuerpo{width:280px}
-    .layout .zona-txt{margin-top:64px}
+    .layout .figura{grid-template-columns:300px 1fr;gap:28px}
+    .layout svg.cuerpo{width:240px}
     .refs{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
     .ref img,.ref .sin-vista{height:150px}
   }
@@ -57,18 +56,26 @@
     background:rgba(29,27,36,.8);color:#fff;cursor:pointer;font-size:18px;line-height:30px;padding:0}
 
   /* figura de esténcil */
-  .figura{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
-  @media (max-width:520px){.figura{grid-template-columns:1fr}.figura svg{margin:0 auto}}
-  svg.cuerpo{width:200px;display:block}
-  svg.cuerpo .trazo{fill:none;stroke:var(--violeta);stroke-width:1.6}
-  svg.cuerpo .z{fill:transparent;stroke:var(--violeta);stroke-width:1.6;cursor:pointer}
-  svg.cuerpo .z:hover{fill:var(--violeta-suave)}
+  .figura{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:start}
+  @media (max-width:620px){.figura{grid-template-columns:1fr}}
+  .marco-figura{background:var(--violeta-suave);border:1.5px solid var(--violeta);border-radius:6px;padding:14px 14px 18px}
+  .marco-figura .vista{justify-content:center}
+  svg.cuerpo{width:200px;max-width:100%;display:block;margin:0 auto}
+  svg.cuerpo .trazo{fill:var(--hoja);stroke:var(--violeta);stroke-width:1.6}
+  svg.cuerpo .z{fill:var(--hoja);stroke:var(--violeta);stroke-width:1.6;cursor:pointer}
+  svg.cuerpo .z:hover{fill:#cdd6bb}
   svg.cuerpo .z.sel{fill:url(#rayado)}
   svg.cuerpo .z:focus-visible{outline:none;stroke-width:3.5}
-  .vista{display:flex;gap:6px;margin-bottom:14px}
+  .vista{display:flex;gap:6px;margin-bottom:12px}
   .vista .op{white-space:nowrap}
-  .zona-txt{margin-top:4px}
-  .zona-txt b{font-size:20px}
+  .zona-panel{background:var(--hoja);border:1.5px solid var(--linea);border-radius:6px;padding:16px 18px}
+  .zona-eti{font-size:14px;font-weight:700;color:var(--gris);margin:0 0 6px}
+  .zona-txt{min-height:44px;margin-bottom:16px;padding-bottom:14px;border-bottom:1.5px dashed var(--linea)}
+  .zona-txt b{display:block;font-family:var(--gotica);font-size:34px;font-weight:700;line-height:1.05}
+  .zona-txt .nota{margin:6px 0 0}
+  .zona-lista{display:flex;flex-wrap:wrap;gap:6px}
+  .zona-lista .op{padding:6px 11px;font-size:15px}
+  .zona-sug{margin:14px 0 0}
   .recargo{display:inline-block;margin-top:6px;font-size:14px;color:var(--violeta);border:1.5px solid var(--violeta);border-radius:4px;padding:1px 8px}
 
   /* tamaño */
@@ -138,7 +145,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <pattern id="rayado" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="6" height="6" fill="#E4E8D8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#4F6040" stroke-width="2.4"/>
+      <rect width="6" height="6" fill="#FFFCF6"/><line x1="0" y1="0" x2="0" y2="6" stroke="#4F6040" stroke-width="2.4"/>
     </pattern>
     <filter id="calco"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
       <feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
@@ -192,13 +199,19 @@
 
   <section class="paso" data-paso="3">
     <h2>¿Dónde va?</h2>
-    <p class="ayuda">Toque la zona en la figura.</p>
+    <p class="ayuda">Toque la zona en la figura o elíjala por nombre.</p>
     <div class="figura">
-      <div>
+      <div class="marco-figura">
         <div class="vista" id="vista"></div>
         <svg class="cuerpo" viewBox="0 0 200 400" id="cuerpo" role="group" aria-label="Figura del cuerpo"></svg>
       </div>
-      <div class="zona-txt"><div id="zonaTxt" aria-live="polite"></div><p class="nota" id="zonaSug" hidden></p></div>
+      <div class="zona-panel">
+        <p class="zona-eti">Zona elegida</p>
+        <div class="zona-txt" id="zonaTxt" aria-live="polite"></div>
+        <p class="zona-eti">O elíjala por nombre</p>
+        <div class="zona-lista" id="zonaLista"></div>
+        <p class="nota zona-sug" id="zonaSug" hidden></p>
+      </div>
     </div>
   </section>
 
@@ -510,6 +523,13 @@ const NS = 'http://www.w3.org/2000/svg';
 function dibujarCuerpo() {
   const svg = $('cuerpo'); svg.innerHTML = '';
   const g = document.createElementNS(NS, 'g'); g.setAttribute('filter', 'url(#calco)'); svg.appendChild(g);
+  const lista = $('zonaLista'); lista.innerHTML = '';
+  for (const zona of [...new Set(FIGURAS[S.vista].map(f => f[0]))]) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'op';
+    b.textContent = ZONAS[zona]; b.setAttribute('aria-pressed', zona === S.zona);
+    b.onclick = () => { S.zona = zona; dibujarCuerpo(); pintar(); };
+    lista.appendChild(b);
+  }
   const cab = document.createElementNS(NS, 'circle');
   Object.entries({ cx: 100, cy: 32, r: 22, class: 'trazo' }).forEach(([k, v]) => cab.setAttribute(k, v));
   g.appendChild(cab);
@@ -688,8 +708,8 @@ function pintar() {
 
   const zm = CONFIG.zonasDificiles[S.zona];
   $('zonaTxt').innerHTML = S.zona
-    ? `<b>${ZONAS[S.zona]}</b>${zm ? `<br><span class="recargo">${pct(zm)}</span><p class="nota">Es una zona más sensible y la piel es más difícil de trabajar.</p>` : ''}`
-    : '<span class="nota">Todavía no ha elegido zona. Si es en la espalda, cambie a la vista de espalda.</span>';
+    ? `<b>${ZONAS[S.zona]}</b>${zm ? `<span class="recargo">${pct(zm)}</span><p class="nota">Es una zona más sensible y la piel es más difícil de trabajar.</p>` : ''}`
+    : '<p class="nota">Todavía no ha elegido. Toque la figura o un nombre de la lista. Si es en la espalda, cambie a «De espalda».</p>';
 
   pintarEjemplos();
   const sug = [];
