@@ -20,8 +20,10 @@ a{color:var(--violeta)}
 .sitio-top{border-bottom:1.5px solid var(--linea);background:var(--papel)}
 .sitio-top .envoltura{display:flex;align-items:center;gap:28px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
 .marca{display:flex;align-items:center;gap:10px;font-family:var(--gotica);font-weight:700;font-size:30px;line-height:1;color:var(--tinta);text-decoration:none}
-.marca img{width:44px;height:44px;flex:none}
-.marca-txt span{color:var(--rojo)}
+.marca img{width:48px;height:48px;flex:none}
+.marca-txt{display:flex;flex-direction:column;gap:3px}
+.marca-txt b{font-weight:700;font-size:30px;line-height:.9}
+.marca-txt small{font-family:var(--texto);font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rojo);line-height:1}
 .menu{display:flex;gap:4px 18px;flex-wrap:wrap;flex:1}
 .menu a{color:var(--tinta);text-decoration:none;font-size:15px;padding:4px 0;border-bottom:2px solid transparent}
 .menu a:hover{border-bottom-color:var(--linea)}

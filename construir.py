@@ -40,7 +40,7 @@ LOGOS_SBD = [("sbd.png", "Sistema de Banca para el Desarrollo"), ("programa-semi
 # no se publica una dirección o un teléfono inventados.
 NEGOCIO = {
     "@context": "https://schema.org", "@type": "TattooParlor",
-    "name": "Rosario Art Tattoo", "url": DOMINIO + "/",
+    "name": "Rosario Art & Tattoo", "url": DOMINIO + "/",
     "address": {"@type": "PostalAddress", "addressLocality": "Guácimo",
                 "addressRegion": "Limón", "addressCountry": "CR", "streetAddress": None},
     "telephone": None,
@@ -64,7 +64,7 @@ PLANTILLA = """<!DOCTYPE html>
 <meta property="og:description" content="{descripcion}">
 <meta property="og:url" content="{canonica}">
 <meta property="og:type" content="{tipo_og}">
-<meta property="og:site_name" content="Rosario Art Tattoo">
+<meta property="og:site_name" content="Rosario Art &amp; Tattoo">
 <meta property="og:locale" content="es_CR">
 <meta property="og:image" content="{dominio}/media/marca/perfil-redes.jpg">
 <meta property="og:image:width" content="924">
@@ -124,8 +124,8 @@ def construir():
         estilos = "\n".join(re.findall(r"<style>.*?</style>", cuerpo, re.S))
         cuerpo = re.sub(r"<style>.*?</style>\n?", "", cuerpo, flags=re.S)
         noindex = (meta(texto, "robots") or "") == "noindex"
-        marca = (f'<a class="marca" href="{pre}index.html"><img src="{pre}media/marca/logo-circular-512.png" alt="" width="44" height="44">'
-                 f'<span class="marca-txt">rosario<span>.</span>tattoo</span></a>')
+        marca = (f'<a class="marca" href="{pre}index.html"><img src="{pre}media/marca/logo-circular-512.png" alt="" width="48" height="48">'
+                 f'<span class="marca-txt"><b>Rosario</b><small>Art &amp; Tattoo</small></span></a>')
         if (meta(texto, "sin_menu") or "") == "si":
             encabezado = f'<header class="sitio-top"><div class="envoltura">{marca}</div></header>'
         else:
