@@ -155,3 +155,6 @@ dl.datos dt{color:var(--gris)} dl.datos dd{margin:0}
 .logos-sbd{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .logos-sbd img{height:44px;width:auto}
 .logo-falta{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 12px;border:1.5px dashed var(--linea);font-size:12px;color:var(--gris);border-radius:4px}
+
+/* Visible solo para lectores de pantalla y buscadores */
+.solo-lector{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

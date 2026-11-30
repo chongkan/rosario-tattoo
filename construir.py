@@ -63,7 +63,13 @@ PLANTILLA = """<!DOCTYPE html>
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descripcion}">
 <meta property="og:url" content="{canonica}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{tipo_og}">
+<meta property="og:site_name" content="Rosario Art Tattoo">
+<meta property="og:locale" content="es_CR">
+<meta property="og:image" content="{dominio}/media/marca/perfil-redes.jpg">
+<meta property="og:image:width" content="924">
+<meta property="og:image:height" content="924">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
@@ -133,7 +139,7 @@ def construir():
                        + json.dumps(limpio(NEGOCIO), ensure_ascii=False) + "</script>")
         canonica = DOMINIO + "/" + ("" if ruta == "index.html" else ruta)
         salida = PLANTILLA.format(titulo=html.escape(titulo), descripcion=html.escape(desc),
-                                  canonica=canonica, pre=pre, cuerpo=cuerpo, esquema=esquema,
+                                  canonica=canonica, pre=pre, dominio=DOMINIO, tipo_og="article" if ruta.startswith("blog/") and ruta != "blog/index.html" else "website", cuerpo=cuerpo, esquema=esquema,
                                   encabezado=encabezado, estilos=estilos, apoyo=franja_sbd(pre),
                                   robots='\n<meta name="robots" content="noindex">' if noindex else "")
         destino = SITIO / ruta
