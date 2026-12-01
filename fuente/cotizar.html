@@ -326,9 +326,9 @@ const CONFIG = {
   minimo: 30000,
   sesion: { horas: 2, precio: 100000 },
   consulta: {
-    precio: 30000,
+    precio: 10000,
     minutos: 30,
-    seRebaja: true,            // true = los ₡30.000 se rebajan del tatuaje si se lo hace con Rosario
+    seRebaja: true,            // true = los ₡10.000 se rebajan del tatuaje si se lo hace con Rosario
     agenda: '',                // link a la agenda de citas (Google Calendar). Vacío = aún no configurada
     sinpe: '',                 // número de SINPE Móvil
   },
@@ -726,7 +726,8 @@ function textoFicha(q, tipo = 'consulta') {
   }
   const titulo = `CONSULTA · Ficha de tatuaje${S.nombre.trim() ? ' de ' + S.nombre.trim() : ''}`;
   const extra = `\n\nReservé una consulta de ${c.minutos} minutos en su agenda. Le mando el comprobante de SINPE por ${dinero(c.precio)}`
-    + (S.refs.length ? ` y ${S.refs.length} foto${S.refs.length > 1 ? 's' : ''} de referencia.` : '.');
+    + (S.refs.length ? ` y ${S.refs.length} foto${S.refs.length > 1 ? 's' : ''} de referencia.` : '.')
+    + (S.cupon ? `\nCupón ${S.cupon}: lo uso desde esta reserva.` : '');
   return titulo + '\n' + datosFicha(q).map(([k, v]) => `${k}: ${v}`).join('\n') + extra;
 }
 $('permiso').onchange = e => { S.permiso = e.target.checked; pintar(); };
@@ -751,7 +752,8 @@ function pintarConsulta() {
   document.querySelectorAll('.cPrecio').forEach(el => el.textContent = dinero(c.precio));
   $('consultaTxt').textContent = `¿Quiere que Rosario revise su idea, le recomiende y le haga sus preguntas? Reserve una videollamada de ${c.minutos} minutos por ${dinero(c.precio)}.`
     + (c.seRebaja ? ` Si después se hace el tatuaje con ella, los ${dinero(c.precio)} se rebajan del precio.` : '')
-    + (S.g.usada ? ' Si todavía no tiene clara la idea, la consulta es justamente para eso: Rosario le propone opciones.' : '');
+    + (S.g.usada ? ' Si todavía no tiene clara la idea, la consulta es justamente para eso: Rosario le propone opciones.' : '')
+    + (S.cupon ? ` Su cupón ${S.cupon} queda guardado desde que reserva: vale para su tatuaje aunque venza antes de la cita.` : ' Si tiene un cupón, póngalo arriba antes de reservar: queda guardado desde la reserva.');
   $('agendaPaso').innerHTML = c.agenda
     ? `<a href="${encodeURI(c.agenda)}" target="_blank" rel="noopener">Abrir la agenda</a>. Le llega un correo con la hora y el link de la videollamada.`
     : '<span class="pendiente">Pendiente: link de la agenda de citas.</span>';
