@@ -2,9 +2,20 @@
 <!-- descripcion: Tatuajes en Limón y Guanacaste, con base en Guácimo. Cotice gratis en dos minutos y reserve una videollamada con Rosario para afinar su diseño. -->
 <!-- menu: Inicio -->
 <section class="portada">
-  <!-- Video de ambiente (Envato), corto y sin sonido. Al tener el archivo, reemplazar .poster por:
-  <video autoplay muted loop playsinline poster="{pre}media/portada.jpg"><source src="{pre}media/portada.mp4" type="video/mp4"></video> -->
-  <div class="poster" role="img" aria-label="Espacio para el video de portada"></div>
+  <!-- Video de ambiente (Envato Elements, licencia registrada para rosario.tattoo). No es un trabajo de Rosario:
+       se usa solo como ambiente, sin mostrar un diseño. Reemplazar por un video o foto de ella cuando exista.
+       Original en Raw-Media/ (no va al repositorio). -->
+  <img class="poster" src="{pre}media/portada.jpg" alt="" fetchpriority="high">
+  <video id="videoPortada" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+  <script>
+    // Solo en pantallas grandes, sin «ahorro de datos» y sin «reducir movimiento»: en el celular basta la foto.
+    (function () {
+      var v = document.getElementById('videoPortada'), c = navigator.connection;
+      if (!matchMedia('(min-width: 760px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || (c && c.saveData)) return;
+      v.innerHTML = '<source src="{pre}media/portada.webm" type="video/webm"><source src="{pre}media/portada.mp4" type="video/mp4">';
+      v.hidden = false; v.load(); v.play().catch(function () {});
+    })();
+  </script>
   <div class="envoltura">
     <h1>Tatuajes en Limón y Guanacaste</h1>
     <p class="entrada">Sepa cuánto cuesta su tatuaje en dos minutos, gratis. Si quiere afinar la idea, reserve una videollamada con Rosario.</p>
