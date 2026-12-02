@@ -134,8 +134,13 @@ def construir():
             encabezado = f'<header class="sitio-top"><div class="envoltura">{marca}</div></header>'
         else:
             encabezado = (f'<header class="sitio-top"><div class="envoltura">{marca}'
-                          f'<nav class="menu" aria-label="Principal">{menu}</nav>'
-                          f'<a class="btn pri" href="{pre}cotizar.html">Cotizar</a></div></header>')
+                          f'<nav class="menu" id="menu" aria-label="Principal">{menu}</nav>'
+                          f'<a class="btn pri" href="{pre}cotizar.html">Cotizar</a>'
+                          f'<button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">'
+                          f'<span aria-hidden="true">☰</span> Menú</button></div></header>'
+                          '<script>(function(){var b=document.querySelector(".menu-boton"),m=document.getElementById("menu");'
+                          'b.onclick=function(){var a=m.classList.toggle("abierto");b.setAttribute("aria-expanded",a);'
+                          'b.firstChild.textContent=a?"✕":"☰";};})();</script>')
         cuerpo = cuerpo.replace("{pre}", pre)
         esquema = ""
         if ruta == "index.html":
