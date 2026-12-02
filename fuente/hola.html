@@ -42,4 +42,6 @@
   document.querySelectorAll('[data-pasar]').forEach(a => a.href = a.getAttribute('href') + '?' + q.toString());
   const c = (q.get('cupon') || '').replace(/[^a-z0-9]/gi, '');
   if (c) { const el = document.getElementById('cuponAviso'); el.hidden = false; el.textContent = `Su cupón ${c.toUpperCase()} ya va aplicado.`; }
+  const r = (q.get('ref') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 20);
+  if (r) { const el = document.getElementById('cuponAviso'); el.hidden = false; el.textContent += (c ? ' ' : '') + `Su código de referido ${r.toUpperCase()} ya va en la ficha.`; }
 </script>

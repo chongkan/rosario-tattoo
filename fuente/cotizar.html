@@ -278,6 +278,10 @@
     </div>
     <div class="msg" id="cuponMsg" aria-live="polite"></div>
 
+    <label class="campo" for="ref">¿Alguien le dio una tarjeta de Rosario? <span class="opcional">(opcional)</span></label>
+    <input type="text" id="ref" placeholder="Código escrito en la tarjeta, por ejemplo ANA-27" autocomplete="off" style="text-transform:uppercase">
+    <div class="msg" id="refMsg" aria-live="polite"></div>
+
     <div class="aviso">Es un precio aproximado, calculado con las tarifas de Rosario. El precio final lo da ella cuando ve su idea y sus fotos.</div>
     <label class="campo" for="nombre">Su nombre</label>
     <input type="text" id="nombre" autocomplete="given-name">
@@ -381,7 +385,7 @@ const FIGURAS = {
 
 const S = { paso:1, idea:'', refs:[], estilos:new Set(), detalle:'simple', vista:'frente', zona:null,
             cm:8, tocoTamano:false, color:'negro', cover:false, cuando:'', plazo:null, cupon:null, nombre:'',
-            g:{ motivo:null, temas:new Set(), detalle:'', sensa:null, vis:null, primero:null, usada:false }, ejemplos:new Set(), lugar:'estudio', permiso:false, origen:'' };
+            g:{ motivo:null, temas:new Set(), detalle:'', sensa:null, vis:null, primero:null, usada:false }, ejemplos:new Set(), lugar:'estudio', permiso:false, origen:'', ref:'' };
 const TOTAL = 6;
 const NOMBRES_PASO = ['Idea','Estilo','Zona','Tamaño','Tinta y fecha','Cotización'];
 const $ = id => document.getElementById(id);
@@ -391,6 +395,21 @@ const rango = (a, b) => a === b ? dinero(a) : `${dinero(a)} – ${dinero(b)}`;
 const pct = m => `+${Math.round((m - 1) * 100)}%`;
 { const o = (new URLSearchParams(location.search).get('origen') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 30);
   try { if (o) localStorage.setItem('origen', o); S.origen = o || localStorage.getItem('origen') || ''; } catch (e) { S.origen = o; } }
+/* Código de referido: Rosario lo escribe a mano en la tarjeta (nombre + número de expediente, p. ej. ANA-27).
+   Aquí solo se ordena el formato y se pasa a la ficha; quien valida y lleva el crédito es la hoja de clientes. */
+function normalizarRef(t) {
+  const x = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
+  const m = x.match(/^([A-Z]{2,12})[\s.\-_]*0*(\d{1,4})$/);
+  return m ? { ok: true, code: `${m[1]}-${m[2]}` } : { ok: false, code: x.replace(/[^A-Z0-9 -]/g, '').slice(0, 20) };
+}
+function ponerRef(t, guardar = true) {
+  const msg = $('refMsg'); msg.className = 'msg';
+  if (!t.trim()) { S.ref = ''; msg.textContent = ''; try { localStorage.removeItem('ref'); } catch (e) {} return; }
+  const r = normalizarRef(t); S.ref = r.code;
+  if (guardar) try { localStorage.setItem('ref', r.code); } catch (e) {}
+  if (r.ok) { msg.className = 'msg ok'; msg.textContent = `Listo: ${r.code} va en su ficha. Cuando usted se tatúe, la persona que le dio la tarjeta recibe crédito para su próximo tatuaje.`; }
+  else { msg.className = 'msg err'; msg.textContent = 'Los códigos son un nombre y un número, por ejemplo ANA-27. Revise cómo está escrito en la tarjeta. Igual va en su ficha y Rosario lo confirma.'; }
+}
 { const l = new URLSearchParams(location.search).get('lugar'); if (['estudio','limon','guanacaste'].includes(l)) S.lugar = l; }
 { const e = new URLSearchParams(location.search).get('estilo'); if (ESTILOS.some(x => x[0] === e)) S.estilos.add(e); }
 
@@ -715,6 +734,7 @@ function datosFicha(q) {
   d.push(['Lugar', LUGARES.find(l => l[0] === S.lugar)[1]]);
   d.push(['Fotos para redes', S.permiso ? 'Sí, sin la cara' : 'No']);
   if (S.origen) d.push(['Llegó por', S.origen]);
+  if (S.ref) d.push(['Código de referido', S.ref]);
   if (S.cupon && q.dHi > 0) d.push(['Cupón', `${S.cupon}: −${rango(q.dLo, q.dHi)}, total ${rango(q.fLo, q.fHi)}`]);
   return d;
 }
@@ -822,6 +842,10 @@ const m = location.hash.match(/paso=(\d)/);
 if (m) S.paso = Math.min(TOTAL, Math.max(1, +m[1]));
 { const c = (new URLSearchParams(location.search).get('cupon') || '').replace(/[^a-z0-9]/gi, '').slice(0, 20);
   if (c) { $('cupon').value = c; $('aplicar').onclick(); } }
+$('ref').onchange = e => { ponerRef(e.target.value); pintar(); };
+{ let r = (new URLSearchParams(location.search).get('ref') || '').slice(0, 20);
+  try { r = r || localStorage.getItem('ref') || ''; } catch (e) {}
+  if (r) { $('ref').value = r; ponerRef(r); } }
 actualizarSobre();
 pintar();
 </script>
