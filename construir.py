@@ -23,7 +23,7 @@ FUENTE, SITIO = RAIZ / "fuente", RAIZ / "sitio"
 DOMINIO = "https://rosario.tattoo"
 
 MENU = [("Inicio", "index.html"), ("Cotizar", "cotizar.html"), ("Estilos", "estilos.html"), ("Trabajos", "trabajos.html"),
-        ("Murales", "murales.html"), ("Tienda", "tienda.html"), ("Gira", "gira.html"), ("Rosario", "rosario.html"),
+        ("Gira", "gira.html"), ("Rosario", "rosario.html"),   # Murales y Tienda fuera del menú por ahora
         ("Blog", "blog/index.html")]
 
 # Franja del Programa Semilla / SBD en el pie (contrato, cláusula 13 l).
@@ -87,7 +87,7 @@ PLANTILLA = """<!DOCTYPE html>
 </main>
 <footer><div class="envoltura">
   <span>rosario.tattoo · Guácimo, Limón</span>
-  <span><a href="{pre}preguntas.html">Preguntas frecuentes</a> · <a href="{pre}cuidados.html">Cuidados</a> · <a href="{pre}remocion.html">Remoción</a> · <a href="{pre}murales.html">Murales</a> · <a href="{pre}tienda.html">Tienda</a> · <a href="{pre}privacidad.html">Privacidad</a> · <a href="{pre}terminos.html">Términos</a></span>
+  <span><a href="{pre}preguntas.html">Preguntas frecuentes</a> · <a href="{pre}cuidados.html">Cuidados</a> · <a href="{pre}remocion.html">Remoción</a> · <a href="{pre}privacidad.html">Privacidad</a> · <a href="{pre}terminos.html">Términos</a></span>
 </div></footer>
 {apoyo}
 </body>
