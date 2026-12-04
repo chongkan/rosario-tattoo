@@ -8,8 +8,10 @@
   .hola .retrato .foto-pendiente{aspect-ratio:1;border-radius:50%;font-size:12px;padding:10px}
   .hola h1{font-size:44px}
   .hola .entrada{margin:10px auto 22px;font-size:18px}
-  .hola .trabajos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 22px}
-  .hola .trabajos .foto-pendiente{aspect-ratio:1;font-size:11px;padding:6px}
+  .hola .trabajos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 22px}
+  .hola .trabajos a{display:block}
+  .hola .trabajos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px}
+  .hola .retrato img{display:block;width:100%;height:100%;object-fit:cover}
   .hola .btn.grande{display:block;width:100%;padding:18px;font-size:19px}
   .hola .cupon-aviso{margin:10px 0 0;font-size:15px;color:var(--verde);font-weight:700}
   .hola .otros{display:flex;gap:10px;margin-top:12px}
@@ -17,14 +19,17 @@
   .hola .mas{margin-top:26px;font-size:15px}
 </style>
 <div class="hola">
-  <div class="retrato"><div class="foto-pendiente">Foto de Rosario</div></div>
+  <div class="retrato"><img src="{pre}media/marca/logo-circular-512.png" alt="Logo de Rosario Art &amp; Tattoo" width="132" height="132"></div><!-- Cambiar por una foto de Rosario cuando exista -->
   <h1>Hola, soy Rosario</h1>
   <p class="entrada">Tatúo en mi estudio en Guácimo y en los principales pueblos de Limón y Guanacaste.</p>
 
-  <!-- Seis trabajos de Rosario, uno por estilo: <img src="{pre}media/trabajos/archivo.webp" alt="…" loading="lazy"> -->
   <div class="trabajos">
-    <div class="foto-pendiente">Fine line</div><div class="foto-pendiente">Tradicional</div><div class="foto-pendiente">Letras</div>
-    <div class="foto-pendiente">Blackwork</div><div class="foto-pendiente">Realismo</div><div class="foto-pendiente">Color</div>
+    <a href="{pre}trabajos.html"><img src="{pre}media/trabajos/geisha-kitsune.webp" alt="Mujer con máscara de zorro" width="180" height="180"></a>
+    <a href="{pre}trabajos.html"><img src="{pre}media/trabajos/colibri-mandala.webp" alt="Colibrí en mandala" width="180" height="180"></a>
+    <a href="{pre}trabajos.html"><img src="{pre}media/trabajos/pagoda.webp" alt="Pagoda japonesa" width="180" height="180"></a>
+    <a href="{pre}trabajos.html"><img src="{pre}media/trabajos/angel-querubin.webp" alt="Querubín" width="180" height="180"></a>
+    <a href="{pre}trabajos.html"><img src="{pre}media/trabajos/flor-serpiente.webp" alt="Flor con serpiente" width="180" height="180"></a>
+    <a href="{pre}trabajos.html"><img src="{pre}media/trabajos/kanji.webp" alt="Kanji en el costado" width="180" height="180"></a>
   </div>
 
   <a class="btn pri grande" href="{pre}cotizar.html" data-pasar>Cotice su tatuaje gratis</a>

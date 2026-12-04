@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/sitio.css?v=13d81616">
+<link rel="stylesheet" href="css/sitio.css?v=49a3d0ed">
 <link rel="apple-touch-icon" href="media/marca/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="media/marca/logo-circular-512.png">
 <script>try{const o=(new URLSearchParams(location.search).get('origen')||'').replace(/[^a-z0-9-]/gi,'').slice(0,30);if(o)localStorage.setItem('origen',o)}catch(e){}</script>
@@ -30,8 +30,10 @@
   .hola .retrato .foto-pendiente{aspect-ratio:1;border-radius:50%;font-size:12px;padding:10px}
   .hola h1{font-size:44px}
   .hola .entrada{margin:10px auto 22px;font-size:18px}
-  .hola .trabajos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 22px}
-  .hola .trabajos .foto-pendiente{aspect-ratio:1;font-size:11px;padding:6px}
+  .hola .trabajos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 22px}
+  .hola .trabajos a{display:block}
+  .hola .trabajos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px}
+  .hola .retrato img{display:block;width:100%;height:100%;object-fit:cover}
   .hola .btn.grande{display:block;width:100%;padding:18px;font-size:19px}
   .hola .cupon-aviso{margin:10px 0 0;font-size:15px;color:var(--verde);font-weight:700}
   .hola .otros{display:flex;gap:10px;margin-top:12px}
@@ -44,14 +46,17 @@
 <header class="sitio-top"><div class="envoltura"><a class="marca" href="index.html"><img src="media/marca/logo-circular-512.png" alt="" width="48" height="48"><span class="marca-txt"><b>Rosario</b><small>Art &amp; Tattoo</small></span></a></div></header>
 <main>
 <div class="hola">
-  <div class="retrato"><div class="foto-pendiente">Foto de Rosario</div></div>
+  <div class="retrato"><img src="media/marca/logo-circular-512.png" alt="Logo de Rosario Art &amp; Tattoo" width="132" height="132"></div><!-- Cambiar por una foto de Rosario cuando exista -->
   <h1>Hola, soy Rosario</h1>
   <p class="entrada">Tatúo en mi estudio en Guácimo y en los principales pueblos de Limón y Guanacaste.</p>
 
-  <!-- Seis trabajos de Rosario, uno por estilo: <img src="media/trabajos/archivo.webp" alt="…" loading="lazy"> -->
   <div class="trabajos">
-    <div class="foto-pendiente">Fine line</div><div class="foto-pendiente">Tradicional</div><div class="foto-pendiente">Letras</div>
-    <div class="foto-pendiente">Blackwork</div><div class="foto-pendiente">Realismo</div><div class="foto-pendiente">Color</div>
+    <a href="trabajos.html"><img src="media/trabajos/geisha-kitsune.webp" alt="Mujer con máscara de zorro" width="180" height="180"></a>
+    <a href="trabajos.html"><img src="media/trabajos/colibri-mandala.webp" alt="Colibrí en mandala" width="180" height="180"></a>
+    <a href="trabajos.html"><img src="media/trabajos/pagoda.webp" alt="Pagoda japonesa" width="180" height="180"></a>
+    <a href="trabajos.html"><img src="media/trabajos/angel-querubin.webp" alt="Querubín" width="180" height="180"></a>
+    <a href="trabajos.html"><img src="media/trabajos/flor-serpiente.webp" alt="Flor con serpiente" width="180" height="180"></a>
+    <a href="trabajos.html"><img src="media/trabajos/kanji.webp" alt="Kanji en el costado" width="180" height="180"></a>
   </div>
 
   <a class="btn pri grande" href="cotizar.html" data-pasar>Cotice su tatuaje gratis</a>
