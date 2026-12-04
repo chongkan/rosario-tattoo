@@ -1,6 +1,5 @@
 <!-- titulo: Hola, soy Rosario · Rosario Art & Tattoo -->
 <!-- descripcion: Tatuajes en Guácimo y de gira por Limón y Guanacaste. Cotice su tatuaje gratis en dos minutos. -->
-<!-- sin_menu: si -->
 <!-- robots: noindex -->
 <style>
   .hola{max-width:560px;margin:0 auto;padding:28px 20px 56px;text-align:center}
@@ -44,6 +43,11 @@
   // Pasa el cupón y el origen del QR al cotizador, para que el cliente no tenga que escribir nada.
   const q = new URLSearchParams(location.search);
   if (!q.get('origen')) q.set('origen', 'hola');
+  // Guarda lo que trajo el QR: si la persona entra al cotizador por el menú, no lo pierde
+  try {
+    const g = (k, re, n) => { const v = (q.get(k) || '').replace(re, '').slice(0, n); if (v) localStorage.setItem(k, v); };
+    g('origen', /[^a-z0-9-]/gi, 30); g('cupon', /[^a-z0-9]/gi, 20); g('ref', /[^a-z0-9-]/gi, 20);
+  } catch (e) {}
   document.querySelectorAll('[data-pasar]').forEach(a => a.href = a.getAttribute('href') + '?' + q.toString());
   const c = (q.get('cupon') || '').replace(/[^a-z0-9]/gi, '');
   if (c) { const el = document.getElementById('cuponAviso'); el.hidden = false; el.textContent = `Su cupón ${c.toUpperCase()} ya va aplicado.`; }

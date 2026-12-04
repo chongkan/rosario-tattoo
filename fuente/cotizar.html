@@ -843,7 +843,9 @@ function pintar() {
 
 const m = location.hash.match(/paso=(\d)/);
 if (m) S.paso = Math.min(TOTAL, Math.max(1, +m[1]));
-{ const c = (new URLSearchParams(location.search).get('cupon') || '').replace(/[^a-z0-9]/gi, '').slice(0, 20);
+{ let c = (new URLSearchParams(location.search).get('cupon') || '').replace(/[^a-z0-9]/gi, '').slice(0, 20);
+  // Si llegó por el QR y entró por el menú, el cupón viene guardado de la página hola
+  try { if (c) localStorage.setItem('cupon', c); else c = (localStorage.getItem('cupon') || '').replace(/[^a-z0-9]/gi, '').slice(0, 20); } catch (e) {}
   if (c) { $('cupon').value = c; $('aplicar').onclick(); } }
 $('ref').onchange = e => { ponerRef(e.target.value); pintar(); };
 { let r = (new URLSearchParams(location.search).get('ref') || '').slice(0, 20);
