@@ -284,7 +284,7 @@
     <label class="campo">¿Dónde se lo quiere hacer?</label>
     <div class="opciones" id="lugar"></div>
     <p class="nota" id="lugarNota" hidden>Las visitas a cada pueblo se hacen cuando se completa la meta de citas. Vea las fechas y el cupón de cada pueblo en <a href="gira.html">Gira</a>.</p>
-    <p class="nota" id="coverNota" hidden>Suba una foto del tatuaje viejo en el paso 1. Si es muy oscuro, a veces conviene <a href="remocion.html">aclararlo con láser</a> antes de taparlo.</p>
+    <p class="nota" id="coverNota" hidden>Suba una foto del tatuaje viejo en el paso 1. Si es muy oscuro, a veces conviene <a href="blog/borrar-o-tapar.html">aclararlo con láser</a> antes de taparlo.</p>
     <label class="campo">¿Cuándo le gustaría hacérselo?</label>
     <div class="opciones" id="plazo"></div>
     <div class="plazo-info" id="plazoInfo"></div>
@@ -362,7 +362,7 @@ const CONFIG = {
     minutos: 30,
     seRebaja: true,            // true = los ₡10.000 se rebajan del tatuaje si se lo hace con Rosario
     agenda: '',                // link a la agenda de citas (Google Calendar). Vacío = aún no configurada
-    sinpe: '',                 // número de SINPE Móvil
+    sinpe: '7171 9759',                 // número de SINPE Móvil
   },
   tamanos: [                   // lado más largo en cm · negro · detalle simple
     { hasta: 5,  nombre: 'Pequeño',      precio: [30000, 30000] },
@@ -805,10 +805,10 @@ function pintarConsulta() {
     + (S.cupon ? ` Su cupón ${S.cupon} queda guardado desde que reserva: vale para su tatuaje aunque venza antes de la cita.` : ' Si tiene un cupón, póngalo arriba antes de reservar: queda guardado desde la reserva.');
   $('agendaPaso').innerHTML = c.agenda
     ? `<a href="${encodeURI(c.agenda)}" target="_blank" rel="noopener">Abrir la agenda</a>. Le llega un correo con la hora y el link de la videollamada.`
-    : '<span class="pendiente">Pendiente: link de la agenda de citas.</span>';
+    : 'Escríbale a Rosario por WhatsApp y acuerdan la hora de la videollamada.';
   $('sinpePaso').innerHTML = c.sinpe
     ? `al número <b>${c.sinpe.replace(/[^0-9 -]/g, '')}</b>.`
-    : '<span class="pendiente">Pendiente: número de SINPE.</span>';
+    : '';
 }
 pintarConsulta();
 $('enviar').onclick = () => abrirWhatsApp(textoFicha(cotizar(), 'consulta'));
@@ -885,7 +885,7 @@ pintar();
 </main>
 <footer><div class="envoltura">
   <span>rosario.tattoo · Guácimo, Limón</span>
-  <span><a href="preguntas.html">Preguntas frecuentes</a> · <a href="cuidados.html">Cuidados</a> · <a href="remocion.html">Remoción</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></span>
+  <span><a href="preguntas.html">Preguntas frecuentes</a> · <a href="cuidados.html">Cuidados</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></span>
 </div></footer>
 
 </body>

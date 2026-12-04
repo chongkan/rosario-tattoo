@@ -47,6 +47,17 @@ NEGOCIO = {
     "sameAs": [],  # links de Instagram / Facebook
 }
 
+
+def quitar_pendientes(html):
+    """Los avisos <span class="pendiente"> quedan en fuente/ como lista de trabajo, pero no se publican.
+    Si al quitarlos una pregunta, un punto o un párrafo queda vacío, se quita entero."""
+    html = re.sub(r'\s*<span class="pendiente">.*?</span>', '', html, flags=re.S)
+    html = re.sub(r'<details><summary>[^<]*</summary><div>\s*</div></details>\n?', '', html)
+    html = re.sub(r'\n?[ \t]*<li>\s*</li>', '', html)
+    html = re.sub(r'\n?[ \t]*<p( class="nota")?>\s*</p>', '', html)
+    html = re.sub(r'\n?[ \t]*<(div|p) class="aviso">\s*</\1>', '', html)
+    return html
+
 def limpio(d):
     if isinstance(d, dict):
         return {k: limpio(v) for k, v in d.items() if v not in (None, [], "")}
@@ -87,7 +98,7 @@ PLANTILLA = """<!DOCTYPE html>
 </main>
 <footer><div class="envoltura">
   <span>rosario.tattoo · Guácimo, Limón</span>
-  <span><a href="{pre}preguntas.html">Preguntas frecuentes</a> · <a href="{pre}cuidados.html">Cuidados</a> · <a href="{pre}remocion.html">Remoción</a> · <a href="{pre}privacidad.html">Privacidad</a> · <a href="{pre}terminos.html">Términos</a></span>
+  <span><a href="{pre}preguntas.html">Preguntas frecuentes</a> · <a href="{pre}cuidados.html">Cuidados</a> · <a href="{pre}privacidad.html">Privacidad</a> · <a href="{pre}terminos.html">Términos</a></span>
 </div></footer>
 {apoyo}
 </body>
@@ -153,6 +164,7 @@ def construir():
                                   robots='\n<meta name="robots" content="noindex">' if noindex else "")
         destino = SITIO / ruta
         destino.parent.mkdir(parents=True, exist_ok=True)
+        salida = quitar_pendientes(salida)
         destino.write_text(salida, encoding="utf-8")
         if not noindex: rutas.append(canonica)
         print("  ", ruta, "(noindex)" if noindex else "")
