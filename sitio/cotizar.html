@@ -113,7 +113,9 @@
   .tam-vistas>div{min-width:0}
   @media (max-width:620px){.tam-vistas{grid-template-columns:1fr}.mini{width:100%;max-width:240px;justify-self:center}}
   .mini{margin:0;background:var(--violeta-suave);border:1.5px solid var(--violeta);border-radius:6px;padding:10px 10px 8px}
-  svg.mini-cuerpo{width:100%;pointer-events:none}
+  svg.mini-cuerpo{width:100%;pointer-events:none;touch-action:none}
+  .mini-cuerpo .asa{pointer-events:auto;cursor:nwse-resize;fill:#fff;stroke:var(--rojo);stroke-width:2}
+  .mini-cuerpo .asa:hover,.mini-cuerpo .asa.arrastrando{fill:var(--rojo)}
   .mini-cuerpo .mini-diseno{fill:rgba(150,51,55,.28);stroke:var(--rojo);stroke-width:1.6;stroke-dasharray:4 3}
   .mini figcaption{font-size:13px;line-height:1.35;text-align:center;margin-top:6px}
   .mini figcaption b{display:block;font-size:15px}
@@ -254,13 +256,15 @@
     <p class="ayuda">Mida el lado más largo del diseño.</p>
     <div class="medida"><span class="num" id="cmNum">8 cm</span><span class="cat" id="cmCat"></span></div>
     <input type="range" id="cm" min="2" max="40" step="1" value="8" aria-label="Tamaño en centímetros">
+    <label class="campo">Forma del diseño</label>
+    <div class="opciones" id="forma"></div>
     <div class="tam-vistas">
       <figure class="mini">
         <svg class="cuerpo mini-cuerpo" viewBox="0 0 200 400" id="miniCuerpo" aria-hidden="true"></svg>
         <figcaption id="miniTxt"></figcaption>
       </figure>
       <div class="tam-info">
-        <p>El cuadro rojo es su diseño sobre la zona que eligió. Mueva la barra y verá cómo crece.</p>
+        <p>El cuadro rojo es su diseño sobre la zona que eligió. Mueva la barra y verá cómo crece, o arrastre la esquina del cuadro para hacerlo más largo o más ancho.</p>
         <p class="nota">Para medirlo en la vida real, tome una regla y marque el lado más largo sobre su piel. La figura es aproximada.</p>
       </div>
     </div>
@@ -396,7 +400,14 @@ const ESTILOS = [
 ];
 const ZONAS = { cuello:'Cuello', pecho:'Pecho', costillas:'Costillas', abdomen:'Abdomen', brazo:'Brazo',
   antebrazo:'Antebrazo', mano:'Mano', muslo:'Muslo', pantorrilla:'Pantorrilla', pie:'Pie',
-  nuca:'Nuca', omoplato:'Omóplato', espalda:'Espalda alta', espaldabaja:'Espalda baja' };
+  nuca:'Nuca', omoplato:'Omóplato', espalda:'Espalda alta', espaldabaja:'Espalda baja',
+  brazocompleto:'Brazo completo (manga)', piernacompleta:'Pierna completa', espaldacompleta:'Espalda completa' };
+// Zonas completas: se eligen por nombre y marcan todas sus partes en la figura. Son proyectos grandes.
+const GRUPOS = { brazocompleto:['brazo','antebrazo'], piernacompleta:['muslo','pantorrilla'], espaldacompleta:['omoplato','espalda','espaldabaja'] };
+const GRUPOS_VISTA = { frente:['brazocompleto','piernacompleta'], espalda:['brazocompleto','piernacompleta','espaldacompleta'] };
+const enZona = parte => parte === S.zona || (GRUPOS[S.zona] || []).includes(parte);
+// Zonas largas: el diseño empieza alargado a lo largo de la extremidad
+const ZONAS_LARGAS = ['brazo','antebrazo','muslo','pantorrilla','brazocompleto','piernacompleta'];
 
 // Figura: [zona, forma, a, b, c, d]. La cabeza es solo trazo, no se puede elegir.
 const BRAZOS = [['brazo','rect',36,76,22,62],['brazo','rect',142,76,22,62],
@@ -413,7 +424,7 @@ const FIGURAS = {
 };
 
 const S = { paso:1, idea:'', refs:[], estilos:new Set(), detalle:'simple', vista:'frente', zona:null,
-            cm:8, tocoTamano:false, color:'negro', cover:false, cuando:'', plazo:null, cupon:null, nombre:'',
+            cm:8, forma:'cuadrado', proporcion:1, tocoForma:false, tocoTamano:false, color:'negro', cover:false, cuando:'', plazo:null, cupon:null, nombre:'',
             g:{ motivo:null, temas:new Set(), detalle:'', sensa:null, vis:null, primero:null, usada:false }, ejemplos:new Set(), lugar:'estudio', permiso:false, origen:'', ref:'', cuantos:null };
 const TOTAL = 6;
 const NOMBRES_PASO = ['Idea','Estilo','Zona','Tamaño','Tinta y fecha','Cotización'];
@@ -452,7 +463,7 @@ function cotizar() {
   if (t.sesiones) { sesiones = Math.ceil(t.sesiones * m); lo = hi = sesiones * CONFIG.sesion.precio; }
   else { lo = Math.max(CONFIG.minimo, r5(t.precio[0] * m)); hi = Math.max(lo, r5(t.precio[1] * m)); }
 
-  const lineas = [[`${t.nombre}, ${S.cm} cm`, t.sesiones ? `${t.sesiones} sesión${t.sesiones > 1 ? 'es' : ''}` : rango(...t.precio)]];
+  const lineas = [[`${t.nombre}, ${textoMedidas()}`, t.sesiones ? `${t.sesiones} ${t.sesiones > 1 ? 'sesiones' : 'sesión'}` : rango(...t.precio)]];
   if (mDet !== 1) lineas.push([`Detalle ${S.detalle}`, pct(mDet)]);
   if (mCol !== 1) lineas.push(['A color', pct(mCol)]);
   if (mZon !== 1) lineas.push([`Zona: ${ZONAS[S.zona].toLowerCase()}`, pct(mZon)]);
@@ -586,14 +597,35 @@ $('armar').onclick = () => {
 
 /* ---------- figura ---------- */
 const NS = 'http://www.w3.org/2000/svg';
+function elegirZona(zona) {
+  S.zona = zona;
+  if (!S.tocoForma) ponerForma(ZONAS_LARGAS.includes(zona) ? 'vertical' : 'cuadrado', false);
+  if (GRUPOS[zona]) {            // una zona completa: el diseño la cubre entera
+    const c = cajaZona(zona, S.vista);
+    if (c) { S.cm = Math.round(Math.max(c.w, c.h) / UNIDADES_POR_CM); S.proporcion = +(Math.min(c.w, c.h) / Math.max(c.w, c.h)).toFixed(2); S.forma = c.h >= c.w ? 'vertical' : 'horizontal'; }
+  }
+  dibujarCuerpo(); pintar();
+}
+// Caja que encierra la zona (o sus partes, en una zona completa), tomando un solo lado del cuerpo
+function cajaZona(zona, vista) {
+  const partes = GRUPOS[zona] || [zona], vistas = new Set();
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [z, forma, a, b, c, d] of FIGURAS[vista]) {
+    if (!partes.includes(z) || vistas.has(z)) continue;
+    vistas.add(z);
+    const [l, t, r, bo] = forma === 'rect' ? [a, b, a + c, b + d] : [a - c, b - d, a + c, b + d];
+    x0 = Math.min(x0, l); y0 = Math.min(y0, t); x1 = Math.max(x1, r); y1 = Math.max(y1, bo);
+  }
+  return vistas.size ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : null;
+}
 function dibujarCuerpo() {
   const svg = $('cuerpo'); svg.innerHTML = '';
   const g = document.createElementNS(NS, 'g'); g.setAttribute('filter', 'url(#calco)'); svg.appendChild(g);
   const lista = $('zonaLista'); lista.innerHTML = '';
-  for (const zona of [...new Set(FIGURAS[S.vista].map(f => f[0]))]) {
+  for (const zona of [...new Set(FIGURAS[S.vista].map(f => f[0])), ...GRUPOS_VISTA[S.vista]]) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'op';
     b.textContent = ZONAS[zona]; b.setAttribute('aria-pressed', zona === S.zona);
-    b.onclick = () => { S.zona = zona; dibujarCuerpo(); pintar(); };
+    b.onclick = () => elegirZona(zona);
     lista.appendChild(b);
   }
   const cab = document.createElementNS(NS, 'circle');
@@ -603,10 +635,10 @@ function dibujarCuerpo() {
     const el = document.createElementNS(NS, forma);
     const attrs = forma === 'rect' ? { x: a, y: b, width: c, height: d, rx: Math.min(c, d) / 3 } : { cx: a, cy: b, rx: c, ry: d };
     Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
-    el.setAttribute('class', 'z' + (zona === S.zona ? ' sel' : ''));
+    el.setAttribute('class', 'z' + (enZona(zona) ? ' sel' : ''));
     el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
     el.setAttribute('aria-label', ZONAS[zona]);
-    const elegir = () => { S.zona = zona; dibujarCuerpo(); pintar(); };
+    const elegir = () => elegirZona(zona);
     el.addEventListener('click', elegir);
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(); } });
     g.appendChild(el);
@@ -646,10 +678,21 @@ function dibujarRefs() {
 /* ---------- figura chica del paso de tamaño ---------- */
 // La figura mide unos 380 de alto para una persona de ~170 cm: 1 cm ≈ 2,25 unidades.
 const UNIDADES_POR_CM = 2.25;
+// [ancho, alto] en cm. El precio sigue usando el lado más largo (S.cm).
+function medidas() {
+  const corto = Math.max(2, Math.round(S.cm * S.proporcion));
+  return S.forma === 'horizontal' ? [S.cm, corto] : S.forma === 'vertical' ? [corto, S.cm] : [S.cm, S.cm];
+}
+function textoMedidas() { const [w, h] = medidas(); return w === h ? `${S.cm} cm` : `${w} × ${h} cm`; }
+const FORMAS = [['cuadrado','Cuadrado o redondo'],['vertical','Alargado a lo largo'],['horizontal','Alargado a lo ancho']];
+function ponerForma(f, porUsuario = true) {
+  S.forma = f; S.proporcion = f === 'cuadrado' ? 1 : (S.proporcion < 1 ? S.proporcion : 0.5);
+  if (porUsuario) S.tocoForma = true;
+}
 function dibujarMini() {
   const svg = $('miniCuerpo'); if (!svg) return;
   svg.innerHTML = '';
-  const enVista = v => FIGURAS[v].some(f => f[0] === S.zona);
+  const enVista = v => FIGURAS[v].some(f => enZona(f[0]));
   const vista = !S.zona || enVista(S.vista) ? S.vista : (S.vista === 'frente' ? 'espalda' : 'frente');
   const g = document.createElementNS(NS, 'g'); g.setAttribute('filter', 'url(#calco)'); svg.appendChild(g);
   const cab = document.createElementNS(NS, 'circle');
@@ -660,22 +703,42 @@ function dibujarMini() {
     const el = document.createElementNS(NS, forma);
     const attrs = forma === 'rect' ? { x: a, y: b, width: c, height: d, rx: Math.min(c, d) / 3 } : { cx: a, cy: b, rx: c, ry: d };
     Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
-    el.setAttribute('class', zona === S.zona ? 'z sel' : 'trazo');
+    el.setAttribute('class', enZona(zona) ? 'z sel' : 'trazo');
     g.appendChild(el);
-    if (zona === S.zona && !centro) {
-      centro = forma === 'rect' ? [a + c / 2, b + d / 2] : [a, b];
-      lado = forma === 'rect' ? Math.max(c, d) : 2 * Math.max(c, d);
-    }
   }
+  const caja = S.zona ? cajaZona(S.zona, vista) : null;
+  if (caja) { centro = [caja.x + caja.w / 2, caja.y + caja.h / 2]; lado = Math.max(caja.w, caja.h); }
   const txt = $('miniTxt');
   if (!centro) { txt.textContent = 'Elija la zona en el paso 3 para verlo aquí.'; return; }
   const t = S.cm * UNIDADES_POR_CM;
+  const [w, h] = medidas().map(v => v * UNIDADES_POR_CM);
   const r = document.createElementNS(NS, 'rect');
-  Object.entries({ x: centro[0] - t / 2, y: centro[1] - t / 2, width: t, height: t, rx: Math.min(6, t / 4), class: 'mini-diseno' })
+  Object.entries({ x: centro[0] - w / 2, y: centro[1] - h / 2, width: w, height: h, rx: Math.min(6, Math.min(w, h) / 4), class: 'mini-diseno' })
     .forEach(([k, v]) => r.setAttribute(k, v));
   svg.appendChild(r);
-  txt.innerHTML = `<b>${ZONAS[S.zona]} · ${S.cm} cm</b>` + (vista !== S.vista ? `Vista ${vista === 'frente' ? 'de frente' : 'de espalda'}. ` : '')
-    + (t > lado * 1.05 ? 'Es más grande que la zona: pasaría a las zonas de al lado.' : '');
+  // Asa en la esquina: se arrastra para cambiar el ancho y el alto
+  const asa = document.createElementNS(NS, 'circle');
+  Object.entries({ cx: centro[0] + w / 2, cy: centro[1] + h / 2, r: 6, class: 'asa' }).forEach(([k, v]) => asa.setAttribute(k, v));
+  asa.setAttribute('aria-hidden', 'true');
+  asa.addEventListener('pointerdown', e => {
+    // La figura se vuelve a dibujar en cada movimiento, así que se escucha en la ventana y no en el asa
+    e.preventDefault(); asa.classList.add('arrastrando');
+    const mover = ev => {
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const lim = v => Math.min(+$('cm').max, Math.max(2, v));
+      const anchoCm = lim(Math.abs(p.x - centro[0]) * 2 / UNIDADES_POR_CM), altoCm = lim(Math.abs(p.y - centro[1]) * 2 / UNIDADES_POR_CM);
+      S.cm = Math.round(Math.max(anchoCm, altoCm));
+      S.proporcion = +(Math.min(anchoCm, altoCm) / Math.max(anchoCm, altoCm)).toFixed(2);
+      S.forma = S.proporcion > 0.9 ? 'cuadrado' : altoCm >= anchoCm ? 'vertical' : 'horizontal';
+      S.tocoForma = S.tocoTamano = true; pintar();
+    };
+    const soltar = () => { removeEventListener('pointermove', mover); removeEventListener('pointerup', soltar); removeEventListener('pointercancel', soltar); };
+    addEventListener('pointermove', mover); addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
+  });
+  svg.appendChild(asa);
+  txt.innerHTML = `<b>${ZONAS[S.zona]} · ${textoMedidas()}</b>` + (vista !== S.vista ? `Vista ${vista === 'frente' ? 'de frente' : 'de espalda'}. ` : '')
+    + (GRUPOS[S.zona] ? 'Es un proyecto grande: se hace en varias sesiones.' : t > lado * 1.05 ? 'Es más grande que la zona: pasaría a las zonas de al lado.' : '');
 }
 
 /* ---------- vista sobre la piel ---------- */
@@ -727,6 +790,7 @@ function pintarPlazo(q) {
 }
 $('nombre').oninput = e => { S.nombre = e.target.value; pintar(); };
 $('cm').oninput = e => { S.cm = +e.target.value; S.tocoTamano = true; pintar(); };
+opciones($('forma'), FORMAS, v => S.forma === v, v => ponerForma(v));
 
 $('aplicar').onclick = () => {
   const code = $('cupon').value.trim().toUpperCase(), c = CONFIG.cupones[code], msg = $('cuponMsg');
@@ -755,12 +819,12 @@ function datosFicha(q) {
   d.push(['Estilo', [...S.estilos].map(v => ESTILOS.find(e => e[0] === v)[1]).join(', ') || 'Sin definir']);
   d.push(['Detalle', S.detalle]);
   d.push(['Zona', S.zona ? ZONAS[S.zona] : 'Sin definir']);
-  d.push(['Tamaño', `${S.cm} cm`]);
+  d.push(['Tamaño', textoMedidas() + (S.forma !== 'cuadrado' ? ` (alargado ${S.forma === 'vertical' ? 'a lo largo' : 'a lo ancho'})` : '')]);
   d.push(['Tinta', (S.color === 'color' ? 'A color' : 'Negro y gris') + (S.cover ? ', tapar tatuaje viejo' : '')]);
   if (S.refs.length) d.push(['Referencias', S.refs.map((r, i) => `${i + 1}: ${r.uso}`).join(' · ')]);
   if (S.plazo) d.push(['Cuándo', PLAZOS.find(x => x[0] === S.plazo)[1]]);
   if (S.cuando.trim()) d.push(['Fecha preferida', S.cuando.trim()]);
-  if (S.paso >= 4 || S.tocoTamano) d.push(['Estimado', rango(q.lo, q.hi) + (q.sesiones ? ` (${q.sesiones} sesión${q.sesiones > 1 ? 'es' : ''})` : '') + (q.consultar ? ', pieza grande por confirmar' : '')]);
+  if (S.paso >= 4 || S.tocoTamano) d.push(['Estimado', rango(q.lo, q.hi) + (q.sesiones ? ` (${q.sesiones} ${q.sesiones > 1 ? 'sesiones' : 'sesión'})` : '') + (q.consultar ? ', pieza grande por confirmar' : '')]);
   d.push(['Lugar', LUGARES.find(l => l[0] === S.lugar)[1]]);
   d.push(['Fotos para redes', S.permiso ? 'Sí, sin la cara' : 'No']);
   if (S.origen) d.push(['Llegó por', S.origen]);
@@ -828,6 +892,7 @@ function pintar() {
   const zm = CONFIG.zonasDificiles[S.zona];
   $('zonaTxt').innerHTML = S.zona
     ? `<b>${ZONAS[S.zona]}</b>${zm ? `<span class="recargo">${pct(zm)}</span><p class="nota">Es una zona más sensible y la piel es más difícil de trabajar.</p>` : ''}`
+      + (GRUPOS[S.zona] ? `<p class="nota">Es un proyecto grande: se hace en varias sesiones de ${CONFIG.sesion.horas} horas, a ${dinero(CONFIG.sesion.precio)} cada una. El precio de aquí es el mínimo; cuántas sesiones lleva lo calcula Rosario en la consulta. <a href="proyectos-grandes.html">Cómo funciona un proyecto grande</a>.</p>` : '')
     : '<p class="nota">Todavía no ha elegido. Toque la figura o un nombre de la lista. Si es en la espalda, cambie a «De espalda».</p>';
 
   pintarEjemplos();
@@ -839,7 +904,10 @@ function pintar() {
   if (typeof pintarConsulta === 'function') pintarConsulta();
   const q = cotizar();
   pintarPlazo(q);
-  $('cmNum').textContent = `${S.cm} cm`;
+  $('cm').max = GRUPOS[S.zona] ? 80 : 40;
+  $('cm').value = S.cm;
+  $('cmNum').textContent = textoMedidas();
+  opciones($('forma'), FORMAS, v => S.forma === v, v => ponerForma(v));
   dibujarMini();
   $('cmCat').textContent = q.nombre;
 
@@ -849,7 +917,7 @@ function pintar() {
     : `Precio aproximado<b>desde ${dinero(CONFIG.minimo)}</b>`;
   $('precio').textContent = final;
   $('precioSub').textContent = q.sesiones
-    ? `${q.sesiones} sesión${q.sesiones > 1 ? 'es' : ''} de ${CONFIG.sesion.horas} horas${q.consultar ? '. Rosario confirma cuántas.' : '.'}`
+    ? `${q.sesiones} ${q.sesiones > 1 ? 'sesiones' : 'sesión'} de ${CONFIG.sesion.horas} horas${q.consultar ? '. Rosario confirma cuántas.' : '.'}`
     : 'Una sola sesión.';
 
   const filas = q.lineas.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`);
