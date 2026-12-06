@@ -5,3 +5,6 @@ ficha.html
 .DS_Store
 __pycache__/
 Raw-Media/
+
+# App de escritorio de esténciles: repositorio propio
+app-estencil/

@@ -1,0 +1,61 @@
+<!-- titulo: Tarjetas de referido · Rosario Art & Tattoo -->
+<!-- descripcion: Cómo funcionan las tarjetas de referido de Rosario: si le dieron una, cómo usar los códigos; si usted las reparte, cómo gana crédito para su próximo tatuaje. -->
+<style>
+  .ref-pag{max-width:640px;margin:0 auto;padding:28px 20px 56px}
+  .ref-pag h1{font-size:40px;margin-bottom:6px}
+  .ref-pag .entrada{margin:0 0 22px}
+  .caja-ref{background:var(--hoja);border:1.5px solid var(--linea);border-radius:6px;padding:20px 22px;margin:0 0 22px}
+  .caja-ref h2{margin-top:0}
+  .caja-ref ol{padding-left:20px;margin:10px 0 14px} .caja-ref li{margin-bottom:6px}
+  .codigos-ref{margin:8px 0 14px;max-width:320px}
+  .codigos-ref input{width:100%;padding:12px;border:1.5px solid var(--linea);border-radius:4px;font:inherit;text-transform:uppercase;background:#fff}
+  .ref-pag .btn.grande{display:block;width:100%;padding:16px;font-size:18px;text-align:center}
+  .ejemplo-credito{border-left:3px solid var(--verde);padding:4px 0 4px 14px;margin:12px 0}
+</style>
+<div class="ref-pag">
+  <h1>Tarjetas de referido</h1>
+  <p class="entrada">Rosario les da a sus clientes tarjetas con un código escrito a mano. Quien recibe la tarjeta pone el código al cotizar, y quien la repartió gana crédito para su próximo tatuaje.</p>
+
+  <section class="caja-ref" id="recibi">
+    <h2>Le dieron una tarjeta</h2>
+    <ol>
+      <li>Escriba abajo el código que trae a mano la tarjeta.</li>
+      <li>Cotice su tatuaje: el código ya va en su ficha y se lo manda a Rosario con ella.</li>
+      <li>Si se tatúa con Rosario, la persona que le dio la tarjeta recibe crédito para su próximo tatuaje. A usted no le cuesta nada.</li>
+    </ol>
+    <div class="codigos-ref">
+      <label>Código de referido<input id="refCodigo" placeholder="Ej.: ANA-27" autocomplete="off" maxlength="20"></label>
+    </div>
+    <a class="btn pri grande" id="refIr" href="{pre}cotizar.html">Cotizar con mi código</a>
+    <p class="nota">El código cuenta si usted nunca se ha tatuado con Rosario y lo da antes de su cita. También lo puede decir por <a href="https://wa.me/50671719759" target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </section>
+
+  <section class="caja-ref" id="reparto">
+    <h2>Usted repartió tarjetas</h2>
+    <p>Cada tarjeta lleva su código: su nombre y su número de cliente. Si alguien que nunca se ha tatuado con Rosario llega con él y se hace su tatuaje, a usted le queda el <b>10% de ese precio</b> como crédito.</p>
+    <p class="ejemplo-credito">Por ejemplo: su amiga se hace un tatuaje de ₡60.000 con su código. A usted le quedan ₡6.000 para su próximo tatuaje. Con diez amigas así, son ₡60.000.</p>
+    <ul>
+      <li>El crédito se suma cuando el tatuaje de la otra persona está pagado completo.</li>
+      <li>Se acumula, y paga parte o todo su próximo tatuaje.</li>
+      <li>No se cambia por dinero ni se pasa a otra persona, y no sirve con su propio código.</li>
+      <li>Para saber cuánto crédito tiene, pregúntele a Rosario por WhatsApp. Por privacidad, ella le dice el monto, no quién usó su código.</li>
+    </ul>
+    <p class="nota">Las condiciones completas están en los <a href="{pre}terminos.html#referidos">términos</a>.</p>
+  </section>
+</div>
+<script>
+  // Lo que trae el QR (origen) y lo que se escriba aquí se pasa al cotizador y se guarda, como en la página hola.
+  const q = new URLSearchParams(location.search);
+  if (!q.get('origen')) q.set('origen', 'referidos');
+  const limpiar = (v, re, n) => (v || '').replace(re, '').slice(0, n);
+  try { localStorage.setItem('origen', limpiar(q.get('origen'), /[^a-z0-9-]/gi, 30)); } catch (e) {}
+  const ir = document.getElementById('refIr'), cod = document.getElementById('refCodigo');
+  function actualizar() {
+    const p = new URLSearchParams({ origen: q.get('origen') });
+    const r = limpiar(cod.value.trim(), /[^a-z0-9 .\-_]/gi, 20);
+    if (r) { p.set('ref', r); try { localStorage.setItem('ref', r); } catch (e) {} }
+    ir.href = '{pre}cotizar.html?' + p.toString();
+  }
+  cod.value = limpiar(q.get('ref'), /[^a-z0-9 .\-_]/gi, 20);
+  cod.oninput = actualizar; actualizar();
+</script>
