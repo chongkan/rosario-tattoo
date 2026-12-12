@@ -1,4 +1,6 @@
-# Publica la carpeta sitio/ en GitHub Pages cada vez que se sube un cambio a la rama dev.
+# Publica en GitHub Pages cada vez que se sube un cambio a la rama dev.
+# Por ahora se publica solo la página «en construcción». El sitio completo sigue en sitio/ y en el
+# historial: para volver a publicarlo, cambie la ruta de abajo a «sitio».
 name: Publicar sitio
 on:
   push:
@@ -22,6 +24,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: sitio
+          path: en-construccion
       - id: despliegue
         uses: actions/deploy-pages@v4
