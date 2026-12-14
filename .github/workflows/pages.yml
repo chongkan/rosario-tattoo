@@ -1,6 +1,7 @@
 # Publica en GitHub Pages cada vez que se sube un cambio a la rama dev.
-# Por ahora se publica solo la página «en construcción». El sitio completo sigue en sitio/ y en el
-# historial: para volver a publicarlo, cambie la ruta de abajo a «sitio».
+# Se publica sitio-simple/: solo informativo, todo contacto por WhatsApp, sin cotizador ni precios.
+# El sitio completo sigue en sitio/ (cambie la ruta de abajo a «sitio») y la página
+# «en construcción» en en-construccion/.
 name: Publicar sitio
 on:
   push:
@@ -24,6 +25,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: en-construccion
+          path: sitio-simple
       - id: despliegue
         uses: actions/deploy-pages@v4
